@@ -2,8 +2,11 @@ import 'package:dormly/app/app_theme.dart';
 import 'package:dormly/constant/app_route.dart';
 import 'package:dormly/controller/auth_controller.dart';
 import 'package:dormly/controller/theme_controller.dart';
-//import 'package:dormly/view/seeker/home_view.dart';
 import 'package:dormly/view/seeker/seeker_nav_view.dart';
+import 'package:dormly/view/owner/owner_bottom_nav.dart';
+import 'package:dormly/view/seeker/home_view.dart';
+import 'package:dormly/view/widgets/field_label.dart';
+import 'package:dormly/view/widgets/shared/custom_textfield.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -27,52 +30,39 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  InputDecoration _fieldDecoration(BuildContext context, String hint, {Widget? suffixIcon}) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+  // InputDecoration _fieldDecoration(BuildContext context, String hint, {Widget? suffixIcon}) {
+  //   final theme = Theme.of(context);
+  //   final isDark = theme.brightness == Brightness.dark;
+  //
+  //   final border = OutlineInputBorder(
+  //     borderRadius: BorderRadius.circular(16),
+  //     borderSide: BorderSide(
+  //       color: isDark ? const Color(0xFF1E283F) : const Color(0xFFE2E8F0),
+  //     ),
+  //   );
+  //
+  //   return InputDecoration(
+  //     hintText: hint,
+  //     hintStyle: GoogleFonts.dmSans(
+  //       fontSize: 15,
+  //       fontWeight: FontWeight.w400,
+  //       color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
+  //     ),
+  //     filled: true,
+  //     fillColor: theme.colorScheme.surface,
+  //     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+  //     border: border,
+  //     enabledBorder: border,
+  //     focusedBorder: border.copyWith(
+  //       borderSide: BorderSide(color: theme.colorScheme.primary, width: 1.5),
+  //     ),
+  //     suffixIcon: suffixIcon,
+  //   );
+  // }
 
-    final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
-      borderSide: BorderSide(
-        color: isDark ? const Color(0xFF1E283F) : const Color(0xFFE2E8F0),
-      ),
-    );
-
-    return InputDecoration(
-      hintText: hint,
-      hintStyle: GoogleFonts.dmSans(
-        fontSize: 15,
-        fontWeight: FontWeight.w400,
-        color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
-      ),
-      filled: true,
-      fillColor: theme.colorScheme.surface,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      border: border,
-      enabledBorder: border,
-      focusedBorder: border.copyWith(
-        borderSide: BorderSide(color: theme.colorScheme.primary, width: 1.5),
-      ),
-      suffixIcon: suffixIcon,
-    );
-  }
-
-  Widget _label(BuildContext context, String text) {
-    final theme = Theme.of(context);
-    return Text(
-      text,
-      style: theme.textTheme.labelLarge ??
-          GoogleFonts.dmSans(
-            fontWeight: FontWeight.w500,
-            fontSize: 14,
-            color: theme.textTheme.bodyLarge?.color,
-          ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
-    // 1. Get current theme and brightness
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -124,24 +114,22 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       const SizedBox(height: 24),
 
-                      // --- Heading ---
                       Text(
                         "Welcome back",
-                        style: theme.textTheme.headlineLarge, // Uses Sora from AppTheme
+                        style: theme.textTheme.headlineLarge,
                       ),
 
                       const SizedBox(height: 8),
 
-                      // --- Subtitle ---
                       Text(
                         "Log in to find or manage hostels.",
-                        style: theme.textTheme.bodyLarge, // Slate color from AppTheme
+                        style: theme.textTheme.bodyLarge,
                       ),
 
                       const SizedBox(height: 28),
 
                       // --- Email Field ---
-                      _label(context, "Email"),
+                      FieldLabel(context, "Email"),
                       const SizedBox(height: 8),
                       TextField(
                         controller: _emailController,
@@ -152,13 +140,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           fontSize: 15,
                         ),
                         cursorColor: theme.colorScheme.primary,
-                        decoration: _fieldDecoration(context, "ali@email.com"),
+                        decoration: CustomTextFieldDecoration.build(context, "ali@email.com")
                       ),
 
                       const SizedBox(height: 18),
-
-                      // --- Password Field ---
-                      _label(context, "Password"),
+                      
+                      FieldLabel(context, "Password"),
                       const SizedBox(height: 8),
                       Obx(() {
                         return TextField(
@@ -169,7 +156,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             fontSize: 15,
                           ),
                           cursorColor: theme.colorScheme.primary,
-                          decoration: _fieldDecoration(
+                          decoration:   CustomTextFieldDecoration.build(
                             context,
                             "••••••••",
                             suffixIcon: IconButton(
@@ -269,6 +256,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         height: 52,
                         child: ElevatedButton(
                           onPressed: () {
+                            Get.offAll(() => const OwnerBottomNavScreen());
                           },
                           style: ElevatedButton.styleFrom(
                             elevation: 0,
@@ -291,7 +279,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               color: theme.colorScheme.onSurface,
                               fontWeight: FontWeight.w600,
                               fontSize: 15,
+                              
                             ),
+                            
                           ),
                         ),
                       ),

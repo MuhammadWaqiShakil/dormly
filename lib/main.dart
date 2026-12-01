@@ -3,6 +3,8 @@ import 'package:dormly/constant/app_route.dart';
 import 'package:dormly/controller/auth_controller.dart';
 import 'package:dormly/controller/theme_controller.dart';
 import 'package:dormly/view/login_screen.dart';
+import 'package:dormly/view/owner/add_hostel_screen.dart';
+import 'package:dormly/view/signup_screen.dart';
 import 'package:dormly/view/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -36,6 +38,14 @@ debugShowCheckedModeBanner: false,
         GetPage(
           name: AppRoute.loginRoute,
           page: () => LoginScreen(),
+        ),
+        GetPage(
+          name: AppRoute.signupRoute,
+          page: () => SignupScreen(),
+        ),
+        GetPage(
+          name: AppRoute.addHostel,
+          page: () => AddHostelScreen(),
         ),
       ],
       home: const SplashScreen(),
