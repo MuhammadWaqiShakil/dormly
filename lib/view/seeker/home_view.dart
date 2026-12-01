@@ -3,6 +3,9 @@ import 'package:dormly/controller/seeker/explore_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../widgets/hostel_cards.dart';
+import 'hostel_detail_view.dart';
+import 'filters_view.dart';
+import 'notifications_view.dart';
 
 class HomeView extends StatelessWidget {
   HomeView({super.key});
@@ -39,10 +42,9 @@ class HomeView extends StatelessWidget {
                       ),
                     ],
                   ),
+                  //Bell , Notification Icon
                   IconButton(
-                    onPressed: () {
-                      Get.snackbar('Notifications', 'Opening notifications...');
-                    },
+                    onPressed: () => Get.to(() => NotificationsView()),
                     icon: const Icon(Icons.notifications_none_rounded),
                     style: IconButton.styleFrom(
                       backgroundColor:
@@ -62,11 +64,10 @@ class HomeView extends StatelessWidget {
                 decoration: InputDecoration(
                   hintText: 'Search area or university',
                   prefixIcon: const Icon(Icons.search_rounded),
+                  //filter button
                   suffixIcon: IconButton(
                     icon: const Icon(Icons.tune_rounded),
-                    onPressed: () {
-                      Get.snackbar('Filters', 'Opening filter screen...');
-                    },
+                    onPressed: () => Get.to(() => FiltersView()),
                   ),
                 ),
               ),
@@ -127,10 +128,7 @@ class HomeView extends StatelessWidget {
                       .map(
                         (hostel) => HostelCard(
                           hostel: hostel,
-                          onTap: () => Get.snackbar(
-                            hostel.name,
-                            'Opening hostel details...',
-                          ),
+                          onTap: () => Get.to(() => HostelDetailView(hostel: hostel)),
                         ),
                       )
                       .toList(),
@@ -173,24 +171,7 @@ class HomeView extends StatelessWidget {
         ),
       ),
 
-      // 6. Bottom Navigation Bar (Reactive with Obx)
-      bottomNavigationBar: Obx(
-        () => BottomNavigationBar(
-          currentIndex: controller.currentNavIndex.value,
-          onTap: controller.changeNavIndex,
-          items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.home_rounded), label: 'Home'),
-            BottomNavigationBarItem(icon: Icon(Icons.map_rounded), label: 'Map'),
-            BottomNavigationBarItem(
-                icon: Icon(Icons.assignment_rounded), label: 'Requests'),
-                
-            BottomNavigationBarItem(
-                icon: Icon(Icons.chat_bubble_outline_rounded), label: 'Chat'),
-            BottomNavigationBarItem(
-                icon: Icon(Icons.person_outline_rounded), label: 'Profile'),
-          ],
-        ),
-      ),
+      
     );
   }
 }
