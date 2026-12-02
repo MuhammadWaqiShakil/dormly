@@ -22,6 +22,9 @@ class ExploreController extends GetxController {
       isVerified: true,
       hasMeals: true,
       isFeatured: true,
+      latitude: 24.8610,
+      longitude: 67.2600,
+
     ),
     HostelModel(
       name: 'Cedar House',
@@ -33,6 +36,11 @@ class ExploreController extends GetxController {
       isVerified: true,
       hasMeals: false,
       isFeatured: false,
+      
+      // Hostel 2 (e.g., Cedar House)
+      latitude: 24.8590,
+      longitude: 67.2700,
+
     ),
     HostelModel(
       name: 'Nest Hostel',
@@ -44,6 +52,9 @@ class ExploreController extends GetxController {
       isVerified: true,
       hasMeals: true,
       isFeatured: false,
+      latitude: 24.8545,
+      longitude: 67.2630,
+
     ),
   ];
 

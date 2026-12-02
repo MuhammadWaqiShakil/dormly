@@ -17,7 +17,7 @@ class ProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-
+  
     return Scaffold(
       appBar: AppBar(
         title: const Text('Profile'),
@@ -135,9 +135,13 @@ class ProfileView extends StatelessWidget {
                   color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
                 ),
               ),
-              child: Column(
-                children: [
-                  _buildActionTile(
+             child: Material(
+                color: Colors.transparent,
+                borderRadius: BorderRadius.circular(16),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  children: [
+                    _buildActionTile(
                       context: context,
                       icon: Icons.favorite_outline_rounded,
                       title: 'Saved hostels',
@@ -152,31 +156,31 @@ class ProfileView extends StatelessWidget {
                       subtitle: 'Find a compatible roommate',
                       onTap: () => Get.to(() => RoommateBoardView()),
                     ),
-                 
-                  const Divider(height: 1),
-                  _buildActionTile(
-                    context: context,
-                    icon: Icons.notifications_none_rounded,
-                    title: 'Notifications',
-                    subtitle: 'Requests, visits, rent',
-                    onTap: () => Get.to(() => NotificationsView()),
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    onTap: controller.logout,
-                    leading: const Icon(
-                      Icons.logout_rounded,
-                      color: AppColors.error,
+                    const Divider(height: 1),
+                    _buildActionTile(
+                      context: context,
+                      icon: Icons.notifications_none_rounded,
+                      title: 'Notifications',
+                      subtitle: 'Requests, visits, rent',
+                      onTap: () => Get.to(() => NotificationsView()),
                     ),
-                    title: const Text(
-                      'Log out',
-                      style: TextStyle(
+                    const Divider(height: 1),
+                    ListTile(
+                      onTap: controller.logout,
+                      leading: const Icon(
+                        Icons.logout_rounded,
                         color: AppColors.error,
-                        fontWeight: FontWeight.w600,
+                      ),
+                      title: const Text(
+                        'Log out',
+                        style: TextStyle(
+                          color: AppColors.error,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ],

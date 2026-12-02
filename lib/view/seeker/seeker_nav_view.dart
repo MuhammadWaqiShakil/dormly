@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'home_view.dart';
 import 'messages_view.dart';
 import 'my_request_view.dart';
+import 'explore_screen.dart';
 import 'profile_view.dart';
 
 class SeekerNavView extends StatelessWidget {
@@ -14,6 +15,7 @@ class SeekerNavView extends StatelessWidget {
 
   final List<Widget> screens = [
     HomeView(),         // 0: Home
+    ExploreScreen(),
     MyRequestsView(),   // 1: Requests (match class name in my_request_view.dart)
     MessagesView(),     // 2: Messages
     ProfileView(),      // 3: Profile (match class name in profile_view.dart)
@@ -45,6 +47,11 @@ class SeekerNavView extends StatelessWidget {
             BottomNavigationBarItem(
               icon: Icon(Icons.home_rounded),
               label: 'Home',
+            ),
+            const BottomNavigationBarItem(
+              icon: Icon(Icons.map_outlined),
+              activeIcon: Icon(Icons.map_rounded),
+              label: 'Explore',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.assignment_rounded),

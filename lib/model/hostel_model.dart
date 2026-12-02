@@ -8,6 +8,8 @@ class HostelModel {
   final bool isVerified;
   final bool hasMeals;
   final bool isFeatured;
+  final double latitude;
+  final double longitude;
 
   HostelModel({
     required this.name,
@@ -19,5 +21,7 @@ class HostelModel {
     required this.isVerified,
     required this.hasMeals,
     this.isFeatured = false,
+    this.latitude = 24.8569,
+    this.longitude = 67.2647,
   });
 }
