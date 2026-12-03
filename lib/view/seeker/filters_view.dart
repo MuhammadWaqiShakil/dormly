@@ -132,7 +132,7 @@ class FiltersView extends StatelessWidget {
               Wrap(
                 spacing: 8,
                 children: controller.ratingOptions.map((rating) {
-                  final label = rating == 0.0 ? 'Any' : '★ ${rating}+';
+                  final label = rating == 0.0 ? 'Any' : '★ $rating+';
                   final isSelected = controller.minRating.value == rating;
                   return ChoiceChip(
                     label: Text(label),

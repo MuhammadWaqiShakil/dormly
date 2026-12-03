@@ -1,6 +1,5 @@
 import 'package:dormly/app/app_theme.dart';
 import 'package:dormly/constant/app_route.dart';
-import 'package:dormly/view/owner/add_hostel_screen.dart';
 import 'package:dormly/view/widgets/owner/hostel_card.dart';
 import 'package:dormly/view/widgets/owner/request_card.dart';
 import 'package:dormly/view/widgets/owner/stat_card_dashboard.dart';

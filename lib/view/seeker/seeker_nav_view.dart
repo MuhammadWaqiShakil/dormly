@@ -48,7 +48,7 @@ class SeekerNavView extends StatelessWidget {
               icon: Icon(Icons.home_rounded),
               label: 'Home',
             ),
-            const BottomNavigationBarItem(
+            BottomNavigationBarItem(
               icon: Icon(Icons.map_outlined),
               activeIcon: Icon(Icons.map_rounded),
               label: 'Explore',

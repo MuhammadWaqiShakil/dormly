@@ -6,10 +6,19 @@ import 'package:dormly/view/login_screen.dart';
 import 'package:dormly/view/owner/add_hostel_screen.dart';
 import 'package:dormly/view/signup_screen.dart';
 import 'package:dormly/view/splash_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:dormly/firebase_options.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-void main() {
+void main() async{
+  
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   Get.put(AuthController());
   Get.put(ThemeController(),permanent: true);
   runApp(const MyApp());
