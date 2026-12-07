@@ -1,21 +1,23 @@
 import 'package:dormly/constant/app_colors.dart';
 import 'package:dormly/controller/seeker/explore_controller.dart';
+import 'package:dormly/view/widgets/hostel_cards.dart';
+import 'package:dormly/view/widgets/section_header.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../widgets/hostel_cards.dart';
-import 'hostel_detail_view.dart';
+
 import 'filters_view.dart';
+import 'hostel_detail_view.dart';
 import 'notifications_view.dart';
 
 class HomeView extends StatelessWidget {
   HomeView({super.key});
 
-  // Initialize the GetX controller
   final ExploreController controller = Get.put(ExploreController());
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final theme = Theme.of(context);
 
     return Scaffold(
       body: SafeArea(
@@ -24,7 +26,7 @@ class HomeView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. Header Greeting & Notification Bell
+              // Greeting and notifications
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -33,145 +35,175 @@ class HomeView extends StatelessWidget {
                     children: [
                       Text(
                         'Hi, Ali',
-                        style: Theme.of(context).textTheme.headlineMedium,
+                        style: theme.textTheme.headlineMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'Lahore near FAST University',
-                        style: Theme.of(context).textTheme.bodyMedium,
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.location_on_outlined,
+                            size: 15,
+                            color: AppColors.primary,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            'Lahore near FAST University',
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                  //Bell , Notification Icon
                   IconButton(
+                    tooltip: 'Notifications',
                     onPressed: () => Get.to(() => NotificationsView()),
                     icon: const Icon(Icons.notifications_none_rounded),
                     style: IconButton.styleFrom(
-                      backgroundColor:
-                          isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                      backgroundColor: isDark
+                          ? AppColors.darkSurface
+                          : AppColors.lightSurface,
                       side: BorderSide(
-                        color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+                        color: isDark
+                            ? AppColors.darkBorder
+                            : AppColors.lightBorder,
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 22),
 
-              // 2. Search Bar
+              // Search bar
               TextField(
                 onChanged: controller.updateSearch,
                 decoration: InputDecoration(
-                  hintText: 'Search area or university',
+                  hintText: 'Search hostel, area or university',
                   prefixIcon: const Icon(Icons.search_rounded),
-                  //filter button
                   suffixIcon: IconButton(
+                    tooltip: 'Filters',
                     icon: const Icon(Icons.tune_rounded),
                     onPressed: () => Get.to(() => FiltersView()),
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 18),
 
-              // 3. Horizontal Filter Chips (Reactive with Obx)
+              // Quick filters
               SizedBox(
-                height: 38,
+                height: 40,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: controller.filters.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 8),
+                  separatorBuilder: (_, __) =>
+                      const SizedBox(width: 8),
                   itemBuilder: (context, index) {
                     final filter = controller.filters[index];
+
                     return Obx(() {
-                      final isSelected = controller.selectedFilter.value == filter;
+                      final isSelected =
+                          controller.selectedFilter.value == filter;
+
                       return ChoiceChip(
                         label: Text(filter),
                         selected: isSelected,
-                        onSelected: (_) => controller.changeFilter(filter),
+                        onSelected: (_) =>
+                            controller.changeFilter(filter),
                         selectedColor: AppColors.primary,
+                        backgroundColor: isDark
+                            ? AppColors.darkSurface
+                            : AppColors.lightSurface,
+                        side: BorderSide(
+                          color: isSelected
+                              ? AppColors.primary
+                              : (isDark
+                                  ? AppColors.darkBorder
+                                  : AppColors.lightBorder),
+                        ),
                         labelStyle: TextStyle(
                           color: isSelected
                               ? Colors.white
-                              : (isDark
-                                  ? AppColors.darkTextPrimary
-                                  : AppColors.lightTextPrimary),
-                          fontWeight:
-                              isSelected ? FontWeight.w600 : FontWeight.normal,
+                              : theme.textTheme.bodyMedium?.color,
+                          fontWeight: isSelected
+                              ? FontWeight.w600
+                              : FontWeight.w500,
                         ),
+                        showCheckmark: false,
                       );
                     });
                   },
                 ),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 24),
 
-              // 4. Featured Section
-              Text(
-                'Featured',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
+              // Featured hostels
+              const SectionHeader(title: 'Featured hostels'),
               const SizedBox(height: 12),
+
               Obx(() {
                 final featured = controller.filteredHostels
-                    .where((h) => h.isFeatured)
+                    .where((hostel) => hostel.isFeatured)
                     .toList();
 
                 if (featured.isEmpty) {
-                  return Text(
-                    'No featured hostels match this filter.',
-                    style: Theme.of(context).textTheme.bodyMedium,
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text(
+                      'No featured hostels match your search.',
+                      style: theme.textTheme.bodyMedium,
+                    ),
                   );
                 }
 
                 return Column(
-                  children: featured
-                      .map(
-                        (hostel) => HostelCard(
-                          hostel: hostel,
-                          onTap: () => Get.to(() => HostelDetailView(hostel: hostel)),
-                        ),
-                      )
-                      .toList(),
+                  children: featured.map((hostel) {
+                    return HostelCard(
+                      hostel: hostel,
+                      onTap: () => Get.to(
+                        () => HostelDetailView(hostel: hostel),
+                      ),
+                    );
+                  }).toList(),
                 );
               }),
-              const SizedBox(height: 18),
 
-              // 5. Near Your University Section
-              Text(
-                'Near your university',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
               const SizedBox(height: 12),
+
+              // Nearby hostels (excluding featured listings)
+              const SectionHeader(title: 'More hostels nearby'),
+              const SizedBox(height: 12),
+
               Obx(() {
-                final nearby = controller.filteredHostels;
+                final nearby = controller.filteredHostels
+                    .where((hostel) => !hostel.isFeatured)
+                    .toList();
 
                 if (nearby.isEmpty) {
-                  return Text(
-                    'No hostels found.',
-                    style: Theme.of(context).textTheme.bodyMedium,
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text(
+                      'No more hostels found. Try another search or filter.',
+                      style: theme.textTheme.bodyMedium,
+                    ),
                   );
                 }
 
                 return Column(
-                  children: nearby
-                      .map(
-                        (hostel) => HostelCard(
-                          hostel: hostel,
-                          onTap: () => Get.snackbar(
-                            hostel.name,
-                            'Opening hostel details...',
-                          ),
-                        ),
-                      )
-                      .toList(),
+                  children: nearby.map((hostel) {
+                    return HostelCard(
+                      hostel: hostel,
+                      onTap: () => Get.to(
+                        () => HostelDetailView(hostel: hostel),
+                      ),
+                    );
+                  }).toList(),
                 );
               }),
             ],
           ),
         ),
       ),
-
-      
     );
   }
 }
