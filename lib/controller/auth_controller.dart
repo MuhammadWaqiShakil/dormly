@@ -51,11 +51,15 @@ class AuthController extends GetxController {
     final id = currentUser.value?['id'];
     if (id == null) return;
     try {
-      final response = await http.get(Uri.parse('${ApiConstants.baseUrl}/auth/profile/$id'));
+      final response = await http.get(
+        Uri.parse('${ApiConstants.baseUrl}/auth/profile/$id'),
+      );
       if (response.statusCode == 200 &&
           currentUser.value?['id'] == id &&
           response.body != jsonEncode(currentUser.value)) {
-        currentUser.value = Map<String, dynamic>.from(jsonDecode(response.body));
+        currentUser.value = Map<String, dynamic>.from(
+          jsonDecode(response.body),
+        );
       }
     } catch (_) {}
   }
