@@ -41,8 +41,6 @@ class LocationController extends GetxController {
     return Geolocator.distanceBetween(
         me.latitude, me.longitude, hostel.latitude, hostel.longitude);
   }
-
-  /// Falls back to the listing's own text when the device location is unknown.
   String distanceLabel(HostelModel hostel) {
     final m = metersTo(hostel);
     if (m == null) return hostel.distanceText;
