@@ -1,5 +1,6 @@
 import 'package:dormly/app/app_theme.dart';
 import 'package:dormly/constant/app_route.dart';
+import 'package:dormly/controller/auth_controller.dart';
 import 'package:dormly/view/widgets/field_label.dart';
 import 'package:dormly/view/widgets/shared/custom_textfield.dart';
 import 'package:flutter/material.dart';
@@ -375,8 +376,8 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                   child: ElevatedButton(
                     onPressed: () {
-                      // Perform registration check
-                      if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
+                      if (_emailController.text.isEmpty || _passwordController.text.isEmpty ||
+                          _nameController.text.isEmpty) {
                         Get.snackbar(
                           "Required",
                           "Please fill in all mandatory fields",
@@ -384,7 +385,17 @@ class _SignupScreenState extends State<SignupScreen> {
                           snackPosition: SnackPosition.TOP,
                         );
                       } else {
-                        print("Creating account as ${isSeeker ? 'Seeker' : 'Provider'}");
+                        AuthController.signup(
+                          role: isSeeker ? 'seeker' : 'owner',
+                          name: _nameController.text,
+                          email: _emailController.text,
+                          password: _passwordController.text,
+                          hostelName: _hostelNameController.text,
+                          phone: _phoneController.text,
+                          gender: isSeeker ? selectedGender : '',
+                          workplace: _workplaceController.text,
+                          city: _cityController.text,
+                        );
                       }
                     },
                     style: ElevatedButton.styleFrom(

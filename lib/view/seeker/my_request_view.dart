@@ -75,8 +75,7 @@ class MyRequestsView extends StatelessWidget {
                       onTap: () {
                           Get.to(
                             () => RequestTimelineView(
-                            hostelName: item.hostelName,
-                            roomType: item.roomType,
+                            requestId: item.id,
                           ),
                         );
                       },

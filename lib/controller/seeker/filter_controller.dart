@@ -1,13 +1,32 @@
+import 'package:dormly/controller/seeker/explore_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class FilterController extends GetxController {
-  var priceRange = const RangeValues(8000, 22000).obs;
-  var selectedGender = 'Boys'.obs;
+  static const double anyDistance = 15.0;
+
+  var priceRange = const RangeValues(5000, 40000).obs;
+  var selectedGender = 'All'.obs;
   var selectedRoomType = 'Any'.obs;
-  var selectedFacilities = <String>['WiFi', 'Meals'].obs;
-  var minRating = 4.0.obs;
-  var maxDistance = 5.0.obs;
+  var selectedFacilities = <String>[].obs;
+  var minRating = 0.0.obs;
+  var maxDistance = anyDistance.obs;
+
+  final ExploreController explore = Get.find<ExploreController>();
+
+  @override
+  void onInit() {
+    super.onInit();
+    // Reopening the screen shows what is currently applied
+    final applied = explore.extraFilters;
+    if (applied.isEmpty) return;
+    priceRange.value = applied['price'];
+    selectedGender.value = applied['gender'];
+    selectedRoomType.value = applied['roomType'];
+    selectedFacilities.value = List<String>.from(applied['facilities']);
+    minRating.value = applied['rating'];
+    maxDistance.value = applied['distance'];
+  }
 
   final List<String> genderOptions = ['All', 'Boys', 'Girls'];
   final List<String> roomTypeOptions = ['Any', 'Single', 'Double', 'Triple'];
@@ -30,19 +49,24 @@ class FilterController extends GetxController {
   }
 
   void resetFilters() {
-    priceRange.value = const RangeValues(8000, 22000);
-    selectedGender.value = 'Boys';
+    priceRange.value = const RangeValues(5000, 40000);
+    selectedGender.value = 'All';
     selectedRoomType.value = 'Any';
-    selectedFacilities.value = ['WiFi', 'Meals'];
-    minRating.value = 4.0;
-    maxDistance.value = 5.0;
+    selectedFacilities.value = [];
+    minRating.value = 0.0;
+    maxDistance.value = anyDistance;
+    explore.extraFilters.clear();
   }
 
   void applyFilters() {
+    explore.extraFilters.value = {
+      'price': priceRange.value,
+      'gender': selectedGender.value,
+      'roomType': selectedRoomType.value,
+      'facilities': selectedFacilities.toList(),
+      'rating': minRating.value,
+      'distance': maxDistance.value,
+    };
     Get.back();
-    Get.snackbar(
-      'Filters applied',
-      'Showing ${selectedGender.value} hostels under Rs ${priceRange.value.end.round()}',
-    );
   }
 }

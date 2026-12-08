@@ -1,66 +1,46 @@
+import 'package:dormly/controller/auto_refresh.dart';
+import 'dart:convert';
+import 'package:dormly/constant/api_constants.dart';
+import 'package:dormly/controller/auth_controller.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 
-class HostelReviewsController extends GetxController {
+class HostelReviewsController extends GetxController with AutoRefresh {
+  @override
+  Future<void> refreshData() => fetchReviews(silent: true);
+
   var selectedFilter = 'All'.obs;
   var reviews = [].obs;
+  var isLoading = false.obs;
 
-  final double overallRating = 4.6;
-  final int totalReviews = 38;
+  double overallRating = 0.0;
+  int totalReviews = 0;
 
-  final List<String> filterOptions = [
-    'All',
-    'Verified stay',
-    'With owner reply',
-  ];
+  final List<String> filterOptions = ['All', 'Verified stay', 'With owner reply'];
 
-  final List categoryScores = [
-    {'label': 'Cleanliness', 'score': 4.7},
-    {'label': 'Food', 'score': 4.4},
-    {'label': 'Safety', 'score': 4.8},
-    {'label': 'Value', 'score': 4.5},
-  ];
+  String? _hostelId;
 
-  @override
-  void onInit() {
-    super.onInit();
-    loadDummyReviews();
+  void init(String hostelId) {
+    _hostelId = hostelId;
+    fetchReviews();
   }
 
-  void loadDummyReviews() {
-    reviews.value = [
-      {
-        'name': 'Zainab Malik',
-        'tag': 'FAST CS · Stayed 8 months',
-        'rating': 5.0,
-        'date': '2 weeks ago',
-        'isVerified': true,
-        'comment':
-            'Very clean rooms and strict gate timings. UPS backup works immediately during power cuts and WiFi speed is great for online classes.',
-        'ownerReply':
-            'Thank you Zainab! Glad you had a comfortable semester with us.',
-      },
-      {
-        'name': 'Ahmed Raza',
-        'tag': 'FAST EE · Stayed 1 year',
-        'rating': 4.5,
-        'date': '1 month ago',
-        'isVerified': true,
-        'comment':
-            'Walking distance to the main road. Mess food is decent on weekdays and laundry service is always on time.',
-        'ownerReply': '',
-      },
-      {
-        'name': 'Daniyal Sheikh',
-        'tag': 'NED · Stayed 4 months',
-        'rating': 4.0,
-        'date': '2 months ago',
-        'isVerified': false,
-        'comment':
-            'Good value for money in a double room. Management responds quickly if anything in the washroom needs fixing.',
-        'ownerReply':
-            'Appreciate the feedback Daniyal. We recently upgraded the geysers too.',
-      },
-    ];
+  Future<void> fetchReviews({bool silent = false}) async {
+    if (_hostelId == null) return;
+    if (!silent) isLoading.value = true;
+    try {
+      final response = await http.get(Uri.parse('${ApiConstants.reviews}/$_hostelId'));
+      if (response.statusCode == 200) {
+        reviews.value = jsonDecode(response.body);
+        totalReviews = reviews.length;
+        if (reviews.isNotEmpty) {
+          overallRating = reviews.map((r) => (r['rating'] ?? 0).toDouble()).reduce((a, b) => a + b) / reviews.length;
+        }
+      }
+    } catch (_) {
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   List get filteredReviews {
@@ -68,22 +48,51 @@ class HostelReviewsController extends GetxController {
       return reviews.where((r) => r['isVerified'] == true).toList();
     }
     if (selectedFilter.value == 'With owner reply') {
-      return reviews
-          .where((r) => (r['ownerReply'] ?? '').toString().isNotEmpty)
-          .toList();
+      return reviews.where((r) => (r['ownerReply'] ?? '').toString().isNotEmpty).toList();
     }
-    return reviews;
+    return reviews.toList();
   }
 
-  void addNewReview(double rating, String comment) {
-    reviews.insert(0, {
-      'name': 'Ali Raza (You)',
-      'tag': 'FAST University · Verified resident',
-      'rating': rating,
-      'date': 'Just now',
-      'isVerified': true,
-      'comment': comment,
-      'ownerReply': '',
-    });
+  Future<void> replyToReview(String reviewId, String reply) async {
+    try {
+      await http.patch(
+        Uri.parse('${ApiConstants.reviews}/$reviewId/reply'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'ownerReply': reply}),
+      );
+      await fetchReviews(silent: true);
+    } catch (_) {
+      Get.snackbar('Error', 'Could not post reply.');
+    }
+  }
+
+  Future<void> addNewReview(double rating, String comment) async {
+    if (_hostelId == null) return;
+    final user = AuthController.currentUser.value;
+    try {
+      await http.post(
+        Uri.parse(ApiConstants.reviews),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'hostelId': _hostelId,
+          'name': user?['name'] ?? 'Anonymous',
+          'tag': user?['workplace'] ?? '',
+          'rating': rating,
+          'comment': comment,
+          'isVerified': true,
+        }),
+      );
+      await fetchReviews();
+    } catch (_) {
+      reviews.insert(0, {
+        'name': user?['name'] ?? 'You',
+        'tag': '',
+        'rating': rating,
+        'date': 'Just now',
+        'isVerified': true,
+        'comment': comment,
+        'ownerReply': '',
+      });
+    }
   }
 }

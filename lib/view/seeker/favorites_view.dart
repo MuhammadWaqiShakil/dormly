@@ -1,5 +1,7 @@
 import 'package:dormly/constant/app_colors.dart';
+import 'package:dormly/controller/location_controller.dart';
 import 'package:dormly/controller/seeker/favorites_controller.dart';
+import 'hostel_detail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -13,27 +15,20 @@ class FavoritesView extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Saved hostels'),
-      ),
+      appBar: AppBar(title: const Text('Saved hostels')),
       body: Obx(() {
+        if (controller.isLoading.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
         if (controller.favoriteHostels.isEmpty) {
           return Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Icons.favorite_border_rounded,
-                  size: 48,
-                  color: isDark
-                      ? AppColors.darkTextSecondary
-                      : AppColors.lightTextSecondary,
-                ),
+                Icon(Icons.favorite_border_rounded, size: 48,
+                    color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary),
                 const SizedBox(height: 12),
-                Text(
-                  'No saved hostels yet.',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
+                Text('No saved hostels yet.', style: Theme.of(context).textTheme.bodyMedium),
               ],
             ),
           );
@@ -45,19 +40,20 @@ class FavoritesView extends StatelessWidget {
           itemBuilder: (context, index) {
             final hostel = controller.favoriteHostels[index];
 
-            return Container(
+            return GestureDetector(
+              onTap: () => Get.to(() => HostelDetailView(hostel: hostel))
+                  ?.then((_) => controller.fetchFavorites()),
+              child: Container(
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-                ),
+                    color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
               ),
               child: Row(
                 children: [
-                  // Hostel Icon Thumbnail
                   Container(
                     width: 64,
                     height: 64,
@@ -65,15 +61,10 @@ class FavoritesView extends StatelessWidget {
                       gradient: AppColors.primaryGradient,
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: const Icon(
-                      Icons.apartment_rounded,
-                      color: Colors.white,
-                      size: 30,
-                    ),
+                    child: const Icon(Icons.apartment_rounded, color: Colors.white, size: 30),
                   ),
                   const SizedBox(width: 14),
 
-                  // Hostel Details
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,61 +73,49 @@ class FavoritesView extends StatelessWidget {
                           children: [
                             Flexible(
                               child: Text(
-                                hostel['name'],
+                                hostel.name,
                                 style: Theme.of(context).textTheme.titleMedium,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            if (hostel['isVerified'] == true) ...[
+                            if (hostel.isVerified) ...[
                               const SizedBox(width: 4),
-                              const Icon(
-                                Icons.verified,
-                                color: AppColors.primary,
-                                size: 15,
-                              ),
+                              const Icon(Icons.verified, color: AppColors.primary, size: 15),
                             ],
                           ],
                         ),
                         const SizedBox(height: 4),
-                        Text(
-                          '${hostel['area']} · ${hostel['distance']}',
+                        Obx(() => Text(
+                          '${hostel.area} · ${LocationController.to.distanceLabel(hostel)}',
                           style: Theme.of(context).textTheme.bodyMedium,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                        ),
+                        )),
                         const SizedBox(height: 6),
                         Row(
                           children: [
                             Text(
-                              'Rs ${hostel['price']}/mo',
+                              'Rs ${hostel.price}/mo',
                               style: const TextStyle(
-                                color: AppColors.primary,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 13,
-                              ),
+                                  color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 13),
                             ),
                             const SizedBox(width: 10),
-                            Text(
-                              '★ ${hostel['rating']}',
-                              style: Theme.of(context).textTheme.labelMedium,
-                            ),
+                            Text('★ ${hostel.rating}',
+                                style: Theme.of(context).textTheme.labelMedium),
                           ],
                         ),
                       ],
                     ),
                   ),
 
-                  // Remove Heart Button
                   IconButton(
                     onPressed: () => controller.removeFavorite(index),
-                    icon: const Icon(
-                      Icons.favorite_rounded,
-                      color: AppColors.error,
-                    ),
+                    icon: const Icon(Icons.favorite_rounded, color: AppColors.error),
                   ),
                 ],
               ),
+            ),
             );
           },
         );

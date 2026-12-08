@@ -7,7 +7,11 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:latlong2/latlong.dart';
 
-Widget buildStep2Location(BuildContext context, AddHostelController controller) {
+
+Widget buildStep2Location(
+    BuildContext context,
+    AddHostelController controller,
+    ) {
   final theme = Theme.of(context);
   final isDark = theme.brightness == Brightness.dark;
 
@@ -37,18 +41,20 @@ Widget buildStep2Location(BuildContext context, AddHostelController controller) 
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  "Please make sure you are physically present at your hostel before selecting the location. This will help us save the correct hostel address.",
+                  "Please make sure you are physically present at your hostel before selecting the location. Drag the marker to adjust the exact hostel location.",
                   style: GoogleFonts.dmSans(
                     fontSize: 12,
                     height: 1.5,
-                    color: Theme.of(context).textTheme.bodyLarge?.color,
+                    color: theme.textTheme.bodyLarge?.color,
                   ),
                 ),
               ),
             ],
           ),
         ),
+
         const SizedBox(height: 8),
+
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: SizedBox(
@@ -57,39 +63,93 @@ Widget buildStep2Location(BuildContext context, AddHostelController controller) 
             child: FlutterMap(
               mapController: controller.mapController,
               options: MapOptions(
-                initialCenter: controller.currentLocation.value ?? const LatLng(24.8607, 67.0011),
+                initialCenter: controller.currentLocation.value ??
+                    const LatLng(24.8607, 67.0011),
                 initialZoom: 13,
                 maxZoom: 19,
                 onMapReady: controller.onMapReady,
               ),
               children: [
                 TileLayer(
-                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  urlTemplate:
+                  'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                   userAgentPackageName: 'com.dormly.app',
                 ),
+
+                // Draggable Location Marker
                 Obx(() {
                   final loc = controller.currentLocation.value;
-                  if (loc == null) return const SizedBox.shrink();
+
+                  if (loc == null) {
+                    return const SizedBox.shrink();
+                  }
+
                   return MarkerLayer(
                     markers: [
                       Marker(
                         point: loc,
-                        width: 50,
-                        height: 50,
-                        child: const Icon(
-                          Icons.location_pin,
-                          color: Colors.red,
-                          size: 45,
+                        width: 60,
+                        height: 60,
+                        alignment: Alignment.topCenter,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+
+                          onPanStart: (details) {
+                            controller.isDragging.value = true;
+                          },
+
+                          onPanUpdate: (details) {
+                            final oldPoint = controller.mapController.camera
+                                .latLngToScreenOffset(
+                              controller.currentLocation.value!,
+                            );
+
+                            final newPoint = oldPoint + details.delta;
+
+                            final newLocation = controller.mapController
+                                .camera
+                                .screenOffsetToLatLng(newPoint);
+
+                            controller.currentLocation.value = newLocation;
+                          },
+
+                          onPanEnd: (details) {
+                            controller.isDragging.value = false;
+
+                            debugPrint(
+                              'Updated Latitude: ${controller.currentLocation.value!.latitude}',
+                            );
+
+                            debugPrint(
+                              'Updated Longitude: ${controller.currentLocation.value!.longitude}',
+                            );
+                          },
+
+                          onPanCancel: () {
+                            controller.isDragging.value = false;
+                          },
+
+                          child: Icon(
+                            Icons.location_pin,
+                            color: controller.isDragging.value
+                                ? Colors.orange
+                                : Colors.red,
+                            size: 45,
+                          ),
                         ),
                       ),
                     ],
                   );
                 }),
+
                 RichAttributionWidget(
                   attributions: [
-                    TextSourceAttribution('© OpenStreetMap contributors'),
+                    TextSourceAttribution(
+                      '© OpenStreetMap contributors',
+                    ),
                   ],
                 ),
+
                 Positioned(
                   top: 12,
                   right: 12,
@@ -119,9 +179,15 @@ Widget buildStep2Location(BuildContext context, AddHostelController controller) 
             ),
           ),
         ),
+
         const SizedBox(height: 16),
+
+        // Loading Indicator
         Obx(() {
-          if (!controller.isLoadingLocation.value) return const SizedBox.shrink();
+          if (!controller.isLoadingLocation.value) {
+            return const SizedBox.shrink();
+          }
+
           return const Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -135,9 +201,15 @@ Widget buildStep2Location(BuildContext context, AddHostelController controller) 
             ],
           );
         }),
+
+        // Location Error
         Obx(() {
           final error = controller.locationError.value;
-          if (error == null) return const SizedBox.shrink();
+
+          if (error == null) {
+            return const SizedBox.shrink();
+          }
+
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Column(
@@ -158,9 +230,15 @@ Widget buildStep2Location(BuildContext context, AddHostelController controller) 
             ),
           );
         }),
+
+        // Selected Location Details
         Obx(() {
           final loc = controller.currentLocation.value;
-          if (loc == null) return const SizedBox.shrink();
+
+          if (loc == null) {
+            return const SizedBox.shrink();
+          }
+
           return Container(
             width: double.infinity,
             padding: const EdgeInsets.all(12),
@@ -168,31 +246,40 @@ Widget buildStep2Location(BuildContext context, AddHostelController controller) 
               color: theme.colorScheme.surface,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: isDark ? const Color(0xFF1E283F) : const Color(0xFFE2E8F0),
+                color: isDark
+                    ? const Color(0xFF1E283F)
+                    : const Color(0xFFE2E8F0),
               ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Current Location",
+                  "Selected Hostel Location",
                   style: GoogleFonts.dmSans(
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                   ),
                 ),
+
                 const SizedBox(height: 5),
+
                 Text(
                   "Latitude: ${loc.latitude.toStringAsFixed(6)}",
                   style: GoogleFonts.dmSans(fontSize: 12),
                 ),
+
                 Text(
                   "Longitude: ${loc.longitude.toStringAsFixed(6)}",
                   style: GoogleFonts.dmSans(fontSize: 12),
                 ),
+
                 const SizedBox(height: 18),
+
                 FieldLabel(context, "Address"),
+
                 const SizedBox(height: 10),
+
                 TextField(
                   controller: controller.addressController,
                   style: GoogleFonts.dmSans(
@@ -202,7 +289,7 @@ Widget buildStep2Location(BuildContext context, AddHostelController controller) 
                   cursorColor: theme.colorScheme.primary,
                   decoration: CustomTextFieldDecoration.build(
                     context,
-                    "Street 5, DHA , Karachi",
+                    "Street 5, DHA, Karachi",
                   ),
                 ),
               ],
@@ -220,6 +307,7 @@ Widget _mapControlButton(
       required VoidCallback onPressed,
     }) {
   final theme = Theme.of(context);
+
   return Material(
     color: theme.colorScheme.surface,
     elevation: 3,
@@ -230,7 +318,11 @@ Widget _mapControlButton(
       child: SizedBox(
         height: 42,
         width: 42,
-        child: Icon(icon, size: 21, color: theme.colorScheme.onSurface),
+        child: Icon(
+          icon,
+          size: 21,
+          color: theme.colorScheme.onSurface,
+        ),
       ),
     ),
   );

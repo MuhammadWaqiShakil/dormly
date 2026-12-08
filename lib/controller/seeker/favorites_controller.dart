@@ -1,49 +1,58 @@
+import 'package:dormly/controller/auto_refresh.dart';
+import 'dart:convert';
+import 'package:dormly/constant/api_constants.dart';
+import 'package:dormly/controller/auth_controller.dart';
+import 'package:dormly/model/hostel_model.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 
-class FavoritesController extends GetxController {
-  var favoriteHostels = [].obs;
+class FavoritesController extends GetxController with AutoRefresh {
+  @override
+  Future<void> refreshData() => fetchFavorites(silent: true);
+
+  var favoriteHostels = <HostelModel>[].obs;
+  var isLoading = false.obs;
 
   @override
   void onInit() {
     super.onInit();
-    loadDummyFavorites();
+    fetchFavorites();
   }
 
-  void loadDummyFavorites() {
-    favoriteHostels.value = [
-      {
-        'name': 'Sunrise Hostel',
-        'area': 'Shah Latif Town',
-        'distance': '0.8 km from FAST',
-        'price': 12000,
-        'rating': 4.6,
-        'gender': 'Boys',
-        'isVerified': true,
-      },
-      {
-        'name': 'Cedar House',
-        'area': 'Main National Highway',
-        'distance': '1.2 km from FAST',
-        'price': 15500,
-        'rating': 4.8,
-        'gender': 'Boys',
-        'isVerified': true,
-      },
-      {
-        'name': 'Al-Noor Residency',
-        'area': 'Gulshan-e-Hadeed',
-        'distance': '2.1 km from FAST',
-        'price': 11000,
-        'rating': 4.3,
-        'gender': 'Boys',
-        'isVerified': false,
-      },
-    ];
+  Future<void> fetchFavorites({bool silent = false}) async {
+    final userId = AuthController.currentUser.value?['id'];
+    if (userId == null) return;
+    if (!silent) isLoading.value = true;
+    try {
+      final response = await http.get(Uri.parse('${ApiConstants.favorites}/$userId'));
+      if (response.statusCode == 200) {
+        final List data = jsonDecode(response.body);
+        favoriteHostels.value = data.map((h) => HostelModel.fromJson(h)).toList();
+      }
+    } catch (_) {
+    } finally {
+      isLoading.value = false;
+    }
   }
 
-  void removeFavorite(int index) {
-    final removedName = favoriteHostels[index]['name'];
-    favoriteHostels.removeAt(index);
-    Get.snackbar('Removed', '$removedName removed from saved hostels.');
+  Future<void> toggleFavorite(String hostelId) async {
+    final userId = AuthController.currentUser.value?['id'];
+    if (userId == null) return;
+    try {
+      await http.post(
+        Uri.parse('${ApiConstants.favorites}/toggle'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'userId': userId, 'hostelId': hostelId}),
+      );
+      await fetchFavorites();
+    } catch (_) {}
+  }
+
+  bool isFav(String hostelId) => favoriteHostels.any((h) => h.id == hostelId);
+
+  Future<void> removeFavorite(int index) async {
+    final hostel = favoriteHostels[index];
+    await toggleFavorite(hostel.id);
+    Get.snackbar('Removed', '${hostel.name} removed from saved hostels.');
   }
 }

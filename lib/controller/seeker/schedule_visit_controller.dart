@@ -8,12 +8,19 @@ class ScheduleVisitController extends GetxController {
 
   final TextEditingController noteController = TextEditingController();
 
-  final List<String> quickDates = [
-    'Tomorrow, 2 Dec',
-    'Wed, 3 Dec',
-    'Thu, 4 Dec',
-    'Sat, 6 Dec',
-  ];
+  // The next four days
+  final List<String> quickDates = List.generate(
+    4,
+    (i) => _format(DateTime.now().add(Duration(days: i + 1))),
+  );
+
+  static String _format(DateTime date) {
+    const months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+    return '${date.day} ${months[date.month - 1]}';
+  }
 
   final List<String> timeSlots = [
     '11:00 AM',
@@ -40,25 +47,22 @@ class ScheduleVisitController extends GetxController {
   Future<void> pickCustomDate(BuildContext context) async {
     final picked = await showDatePicker(
       context: context,
-      initialDate: DateTime(2026, 12, 2),
+      initialDate: DateTime.now().add(const Duration(days: 1)),
       firstDate: DateTime.now(),
-      lastDate: DateTime(2027, 12, 31),
+      lastDate: DateTime.now().add(const Duration(days: 365)),
     );
     if (picked != null) {
-      const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-      ];
-      customDateLabel.value =
-          '${picked.day} ${months[picked.month - 1]} ${picked.year}';
+      customDateLabel.value = _format(picked);
     }
   }
 
   void confirmVisit(String hostelName) {
-    Get.back(result: '$activeDateText at $activeTimeText');
+    final note = noteController.text.trim();
+    final slot = '$activeDateText at $activeTimeText';
+    Get.back(result: note.isEmpty ? slot : '$slot · $note');
     Get.snackbar(
-      'Visit scheduled',
-      'Visit at $hostelName set for $activeDateText at $activeTimeText.',
+      'Visit time sent',
+      '$hostelName has to confirm $activeDateText at $activeTimeText.',
     );
   }
 

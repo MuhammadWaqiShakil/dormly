@@ -1,15 +1,19 @@
 class RequestModel {
+  final String id;
   final String hostelName;
-  final String roomType;    // e.g., 'Double', 'Single', 'Triple'
-  final String moveInDate;  // e.g., '1 Dec', '5 Dec'
-  final String status;      // e.g., 'Visit scheduled', 'Pending', 'Booked'
-  final bool isActive;      // true = shows in 'Active', false = shows in 'Past'
+  final String roomType;
+  final String moveInDate;
+  final String status;
+  final bool isActive;
+  final String visitSlot;
 
   RequestModel({
+    this.id = '',
     required this.hostelName,
     required this.roomType,
     required this.moveInDate,
     required this.status,
     required this.isActive,
+    this.visitSlot = '',
   });
 }

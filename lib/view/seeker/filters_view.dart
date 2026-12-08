@@ -149,11 +149,13 @@ class FiltersView extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Max distance from university',
+                    'Max distance from you',
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   Text(
-                    '${controller.maxDistance.value.toStringAsFixed(1)} km',
+                    controller.maxDistance.value >= FilterController.anyDistance
+                        ? 'Any'
+                        : '${controller.maxDistance.value.toStringAsFixed(1)} km',
                     style: const TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w700,

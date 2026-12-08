@@ -1,58 +1,49 @@
+import 'dart:convert';
+import 'package:dormly/constant/api_constants.dart';
+import 'package:dormly/controller/auth_controller.dart';
+import 'package:dormly/controller/auto_refresh.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 
-class NotificationController extends GetxController {
+class NotificationController extends GetxController with AutoRefresh {
   var notifications = [].obs;
+
+  String? get _userId => AuthController.currentUser.value?['id'];
 
   @override
   void onInit() {
     super.onInit();
-    loadDummyNotifications();
+    fetchNotifications();
   }
 
-  void loadDummyNotifications() {
-    notifications.value = [
-      {
-        'title': 'Request accepted',
-        'subtitle': 'Mr. Rehman accepted your request for Sunrise Hostel.',
-        'time': '10m ago',
-        'type': 'request',
-        'isRead': false,
-      },
-      {
-        'title': 'Visit reminder',
-        'subtitle': 'Scheduled visit at Sunrise Hostel tomorrow at 4:00 PM.',
-        'time': '2h ago',
-        'type': 'visit',
-        'isRead': false,
-      },
-      {
-        'title': 'New message',
-        'subtitle': 'Cedar House: Room is available from 5 Dec.',
-        'time': 'Yesterday',
-        'type': 'message',
-        'isRead': true,
-      },
-      {
-        'title': 'New match near FAST',
-        'subtitle': 'Al-Noor Boys Hostel (Rs 13,500/mo) matches your budget.',
-        'time': '2d ago',
-        'type': 'match',
-        'isRead': true,
-      },
-    ];
+  @override
+  Future<void> refreshData() => fetchNotifications();
+
+  Future<void> fetchNotifications() async {
+    if (_userId == null) return;
+    try {
+      final response = await http
+          .get(Uri.parse('${ApiConstants.baseUrl}/notifications/$_userId'));
+      if (response.statusCode == 200) {
+        notifications.value = jsonDecode(response.body);
+      }
+    } catch (_) {}
   }
 
-  void markAsRead(int index) {
-    final item = Map.from(notifications[index]);
-    item['isRead'] = true;
-    notifications[index] = item;
-  }
+  void markAsRead(int index) => _markRead([notifications[index]['id']]);
 
-  void markAllAsRead() {
-    notifications.value = notifications.map((item) {
-      final updated = Map.from(item);
-      updated['isRead'] = true;
-      return updated;
-    }).toList();
+  void markAllAsRead() =>
+      _markRead(notifications.map((item) => item['id']).toList());
+
+  Future<void> _markRead(List ids) async {
+    if (_userId == null) return;
+    try {
+      await http.post(
+        Uri.parse('${ApiConstants.baseUrl}/notifications/$_userId/read'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'ids': ids}),
+      );
+      await fetchNotifications();
+    } catch (_) {}
   }
 }

@@ -2,7 +2,6 @@ import 'package:dormly/constant/app_colors.dart';
 import 'package:dormly/controller/seeker/roommate_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'chat_detail_view.dart';
 
 class RoommateBoardView extends StatelessWidget {
   RoommateBoardView({super.key});
@@ -213,14 +212,7 @@ class RoommateBoardView extends StatelessWidget {
                               ),
                             ),
                             OutlinedButton(
-                              onPressed: () {
-                                Get.to(
-                                  () => ChatDetailView(
-                                    ownerName: person['name'],
-                                    hostelName: 'Roommate match',
-                                  ),
-                                );
-                              },
+                              onPressed: () => controller.openChat(person),
                               child: const Text('Message'),
                             ),
                           ],

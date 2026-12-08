@@ -1,39 +1,64 @@
+import 'package:dormly/controller/seeker/request_controller.dart';
+import 'dart:convert';
+import 'package:dormly/constant/api_constants.dart';
+import 'package:dormly/controller/auth_controller.dart';
+import 'package:dormly/model/hostel_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 
 class SendRequestController extends GetxController {
   var selectedRoomIndex = 0.obs;
-  var moveInDate = '1 Dec 2026'.obs;
+  var moveInDate = ''.obs;
+
+  DateTime get _tomorrow => DateTime.now().add(const Duration(days: 1));
+
+  @override
+  void onInit() {
+    super.onInit();
+    moveInDate.value = _format(_tomorrow);
+  }
+
+  String _format(DateTime date) {
+    const months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+    return '${date.day} ${months[date.month - 1]} ${date.year}';
+  }
+  var isLoading = false.obs;
 
   final TextEditingController messageController = TextEditingController(
     text: 'Hello, I would like to visit this week.',
   );
 
-  // Dummy room options
-final List<dynamic> roomOptions = [
-    {
-      'type': 'Double',
-      'title': 'Double room',
-      'deposit': 'Deposit Rs 12,000',
-      'bedsLeft': '3 beds left',
-      'price': 12000,
-    },
-    {
-      'type': 'Single',
-      'title': 'Single room',
-      'deposit': 'Deposit Rs 18,000',
-      'bedsLeft': '1 bed left',
-      'price': 18000,
-    },
-  ];
-
-  // Quick message suggestions
   final List<String> quickMessages = [
     'Is it available?',
     'Can I visit?',
   ];
 
-  Map<String, dynamic> get selectedRoom => roomOptions[selectedRoomIndex.value];
+  List<dynamic> roomOptions = [];
+
+  void initRooms(HostelModel hostel) {
+    final rooms = hostel.rooms.isNotEmpty
+        ? hostel.rooms
+        : [
+            {'type': 'Double', 'rent': hostel.price, 'deposit': hostel.price}
+          ];
+
+    roomOptions = rooms.map((room) {
+      return {
+        'type': room['type'],
+        'title': '${room['type']} room',
+        'deposit': 'Deposit Rs ${room['deposit'] ?? room['rent']}',
+        'bedsLeft': '${hostel.bedsLeft} beds left',
+        'price': room['rent'],
+      };
+    }).toList();
+  }
+
+  Map<String, dynamic> get selectedRoom =>
+      roomOptions.isNotEmpty ? roomOptions[selectedRoomIndex.value] : {};
 
   void selectRoom(int index) {
     selectedRoomIndex.value = index;
@@ -46,25 +71,50 @@ final List<dynamic> roomOptions = [
   Future<void> pickMoveInDate(BuildContext context) async {
     final picked = await showDatePicker(
       context: context,
-      initialDate: DateTime(2026, 12, 1),
+      initialDate: _tomorrow,
       firstDate: DateTime.now(),
-      lastDate: DateTime(2027, 12, 31),
+      lastDate: DateTime.now().add(const Duration(days: 365)),
     );
     if (picked != null) {
-      const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-      ];
-      moveInDate.value = '${picked.day} ${months[picked.month - 1]} ${picked.year}';
+      moveInDate.value = _format(picked);
     }
   }
 
-  void submitRequest(String hostelName) {
-    Get.back();
-    Get.snackbar(
-      'Request sent',
-      'Your request for $hostelName (${selectedRoom['title']}) was sent!',
-    );
+  Future<void> submitRequest(HostelModel hostel) async {
+    final user = AuthController.currentUser.value;
+    isLoading.value = true;
+    try {
+      final response = await http.post(
+        Uri.parse(ApiConstants.requests),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'hostelId': hostel.id,
+          'hostelName': hostel.name,
+          'ownerId': hostel.ownerId,
+          'seekerId': user?['id'] ?? '',
+          'seekerName': user?['name'] ?? 'Seeker',
+          'seekerSubtitle': '${user?['workplace'] ?? ''} · Verified phone',
+          'roomType': selectedRoom['type'] ?? 'Double',
+          'moveInDate': moveInDate.value,
+          'budget': 'Rs ${selectedRoom['price'] ?? hostel.price}',
+          'message': messageController.text.trim(),
+          'status': 'Pending',
+        }),
+      );
+      if (response.statusCode == 201) {
+        if (Get.isRegistered<RequestController>()) {
+          Get.find<RequestController>().fetchRequests(silent: true);
+        }
+        Get.back();
+        Get.snackbar('Request sent', 'Your request for ${hostel.name} was sent!');
+      } else {
+        Get.snackbar('Error', 'Could not send request. Try again.');
+      }
+    } catch (_) {
+      Get.snackbar('Error', 'No connection. Check backend is running.');
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   @override

@@ -13,18 +13,16 @@ class SendRequestView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    controller.initRooms(hostel);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Send request'),
-      ),
+      appBar: AppBar(title: const Text('Send request')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // 1. Step Indicator Row
             Row(
               children: [
                 _buildStepChip('1 Room', true),
@@ -36,11 +34,7 @@ class SendRequestView extends StatelessWidget {
             ),
             const SizedBox(height: 20),
 
-            // 2. Room Selection List
-            Text(
-              'Select room',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
+            Text('Select room', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 10),
             ListView.builder(
               shrinkWrap: true,
@@ -56,16 +50,12 @@ class SendRequestView extends StatelessWidget {
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: isDark
-                            ? AppColors.darkSurface
-                            : AppColors.lightSurface,
+                        color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
                           color: isSelected
                               ? AppColors.primary
-                              : (isDark
-                                  ? AppColors.darkBorder
-                                  : AppColors.lightBorder),
+                              : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
                           width: isSelected ? 1.5 : 1,
                         ),
                       ),
@@ -75,25 +65,17 @@ class SendRequestView extends StatelessWidget {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                room['title'],
-                                style: Theme.of(context).textTheme.titleMedium,
-                              ),
+                              Text(room['title'], style: Theme.of(context).textTheme.titleMedium),
                               const SizedBox(height: 4),
-                              Text(
-                                '${room['deposit']} · ${room['bedsLeft']}',
-                                style: Theme.of(context).textTheme.bodyMedium,
-                              ),
+                              Text('${room['deposit']} · ${room['bedsLeft']}',
+                                  style: Theme.of(context).textTheme.bodyMedium),
                             ],
                           ),
                           Text(
                             'Rs ${room['price']}',
                             style: TextStyle(
-                              color: isSelected
-                                  ? AppColors.primary
-                                  : (isDark
-                                      ? AppColors.darkTextPrimary
-                                      : AppColors.lightTextPrimary),
+                              color: isSelected ? AppColors.primary
+                                  : (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary),
                               fontWeight: FontWeight.w700,
                               fontSize: 15,
                             ),
@@ -107,58 +89,36 @@ class SendRequestView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            // 3. Move-in Date Picker
-            Text(
-              'Move-in date',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
+            Text('Move-in date', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 10),
             GestureDetector(
               onTap: () => controller.pickMoveInDate(context),
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 decoration: BoxDecoration(
-                  color:
-                      isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                  color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color:
-                        isDark ? AppColors.darkBorder : AppColors.lightBorder,
-                  ),
+                      color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Obx(
-                      () => Text(
-                        controller.moveInDate.value,
-                        style: Theme.of(context).textTheme.bodyLarge,
-                      ),
-                    ),
-                    const Icon(
-                      Icons.calendar_today_rounded,
-                      color: AppColors.primary,
-                      size: 20,
-                    ),
+                    Obx(() => Text(controller.moveInDate.value,
+                        style: Theme.of(context).textTheme.bodyLarge)),
+                    const Icon(Icons.calendar_today_rounded, color: AppColors.primary, size: 20),
                   ],
                 ),
               ),
             ),
             const SizedBox(height: 20),
 
-            // 4. Message Box & Quick Chips
-            Text(
-              'Message',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
+            Text('Message', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 10),
             TextField(
               controller: controller.messageController,
               maxLines: 3,
-              decoration: const InputDecoration(
-                hintText: 'Write a message to the owner...',
-              ),
+              decoration: const InputDecoration(hintText: 'Write a message to the owner...'),
             ),
             const SizedBox(height: 10),
             SizedBox(
@@ -180,84 +140,76 @@ class SendRequestView extends StatelessWidget {
             ),
             const SizedBox(height: 20),
 
-            // 5. Summary Card
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
-                  color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-                ),
+                    color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
               ),
-              child: Obx(
-                () => Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('Room',
-                            style: Theme.of(context).textTheme.bodyMedium),
-                        Text(
-                          controller.selectedRoom['type'],
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ],
-                    ),
-                    const Divider(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('Expires in',
-                            style: Theme.of(context).textTheme.bodyMedium),
-                        Text(
-                          '48 hours',
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
+              child: Obx(() => Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('Room', style: Theme.of(context).textTheme.bodyMedium),
+                      Text(
+                        controller.selectedRoom.isNotEmpty ? controller.selectedRoom['type'] : '-',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ],
+                  ),
+                  const Divider(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('Expires in', style: Theme.of(context).textTheme.bodyMedium),
+                      Text('48 hours', style: Theme.of(context).textTheme.titleMedium),
+                    ],
+                  ),
+                ],
+              )),
             ),
           ],
         ),
       ),
 
-      // 6. Bottom Submit Bar
       bottomNavigationBar: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
           border: Border(
-            top: BorderSide(
-              color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-            ),
-          ),
+              top: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.lightBorder)),
         ),
         child: SafeArea(
           child: Row(
             children: [
-              Obx(
-                () => Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Monthly rent',
-                        style: Theme.of(context).textTheme.labelMedium),
-                    Text(
-                      'Rs ${controller.selectedRoom['price']}',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ],
-                ),
-              ),
+              Obx(() => Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Monthly rent', style: Theme.of(context).textTheme.labelMedium),
+                  Text(
+                    controller.roomOptions.isNotEmpty
+                        ? 'Rs ${controller.selectedRoom['price']}'
+                        : 'Rs ${hostel.price}',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ],
+              )),
               const SizedBox(width: 16),
               Expanded(
-                child: ElevatedButton(
-                  onPressed: () => controller.submitRequest(hostel.name),
-                  child: const Text('Send request'),
-                ),
+                child: Obx(() => ElevatedButton(
+                  onPressed: controller.isLoading.value
+                      ? null
+                      : () => controller.submitRequest(hostel),
+                  child: controller.isLoading.value
+                      ? const SizedBox(
+                          height: 20, width: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Text('Send request'),
+                )),
               ),
             ],
           ),
@@ -270,18 +222,17 @@ class SendRequestView extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: isActive
-            ? AppColors.primary.withValues(alpha: 0.15)
-            : AppColors.darkSurface,
+        color: isActive ? AppColors.primary.withValues(alpha: 0.1) : Colors.transparent,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.primary),
+        border: Border.all(
+            color: isActive ? AppColors.primary : Colors.grey.withValues(alpha: 0.3)),
       ),
       child: Text(
         label,
-        style: const TextStyle(
-          color: AppColors.primary,
+        style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w600,
+          color: isActive ? AppColors.primary : Colors.grey,
         ),
       ),
     );

@@ -1,4 +1,7 @@
 import 'package:dormly/constant/app_colors.dart';
+import 'package:dormly/controller/auth_controller.dart';
+import 'package:dormly/controller/location_controller.dart';
+import 'hostel_map_view.dart';
 import 'package:dormly/controller/seeker/explore_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -32,14 +35,16 @@ class HomeView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Hi, Ali',
+                        'Hi, ${(AuthController.currentUser.value?['name'] ?? 'there').toString().split(' ').first}',
                         style: Theme.of(context).textTheme.headlineMedium,
                       ),
                       const SizedBox(height: 2),
-                      Text(
-                        'Lahore near FAST University',
+                      Obx(() => Text(
+                        LocationController.to.position.value == null
+                            ? 'Find your next hostel'
+                            : 'Showing hostels nearest to you',
                         style: Theme.of(context).textTheme.bodyMedium,
-                      ),
+                      )),
                     ],
                   ),
                   //Bell , Notification Icon
@@ -136,14 +141,26 @@ class HomeView extends StatelessWidget {
               }),
               const SizedBox(height: 18),
 
-              // 5. Near Your University Section
-              Text(
-                'Near your university',
-                style: Theme.of(context).textTheme.titleLarge,
+              // 5. Nearby Section, sorted by distance from the device
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Near you',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  TextButton.icon(
+                    onPressed: () => Get.to(() => HostelMapView(
+                        hostels: controller.filteredHostels)),
+                    icon: const Icon(Icons.map_outlined, size: 18),
+                    label: const Text('Map'),
+                  ),
+                ],
               ),
               const SizedBox(height: 12),
               Obx(() {
-                final nearby = controller.filteredHostels;
+                final nearby = LocationController.to
+                    .nearestFirst(controller.filteredHostels);
 
                 if (nearby.isEmpty) {
                   return Text(
@@ -157,10 +174,7 @@ class HomeView extends StatelessWidget {
                       .map(
                         (hostel) => HostelCard(
                           hostel: hostel,
-                          onTap: () => Get.snackbar(
-                            hostel.name,
-                            'Opening hostel details...',
-                          ),
+                          onTap: () => Get.to(() => HostelDetailView(hostel: hostel)),
                         ),
                       )
                       .toList(),

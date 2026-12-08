@@ -17,9 +17,12 @@ class RequestCard extends StatelessWidget {
   // Helper method to pick a color for each status badge
   Color _getStatusColor(String status) {
     switch (status) {
+      case 'Accepted':
+      case 'Visited':
       case 'Visit scheduled':
         return AppColors.info;
       case 'Pending':
+      case 'Visit requested':
         return AppColors.warning;
       case 'Booked':
         return AppColors.success;

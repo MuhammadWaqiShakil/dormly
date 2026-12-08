@@ -1,3 +1,5 @@
+import 'package:dormly/view/edit_profile_screen.dart';
+import 'package:dormly/view/help_support_screen.dart';
 import 'package:dormly/constant/app_colors.dart';
 import 'package:dormly/controller/seeker/profile_controller.dart';
 import 'package:dormly/controller/theme_controller.dart';
@@ -44,7 +46,7 @@ class ProfileView extends StatelessWidget {
                     backgroundColor: AppColors.primary.withValues(alpha: 0.15),
                     child: Obx(
                       () => Text(
-                        controller.name.value[0],
+                        controller.name.value.isEmpty ? '?' : controller.name.value[0],
                         style: const TextStyle(
                           color: AppColors.primary,
                           fontSize: 22,
@@ -95,9 +97,6 @@ class ProfileView extends StatelessWidget {
                     _buildInfoRow(
                         context, 'Preferences', controller.preferences.value),
                     const Divider(height: 1),
-                    _buildInfoRow(context, 'Saved searches',
-                        '${controller.savedSearches.value}'),
-                    const Divider(height: 1),
                     _buildInfoRow(
                         context, 'Language', controller.language.value),
                     const Divider(height: 1),
@@ -135,8 +134,18 @@ class ProfileView extends StatelessWidget {
                   color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
                 ),
               ),
-              child: Column(
+              child: Material(
+                type: MaterialType.transparency,
+                child: Column(
                 children: [
+                  _buildActionTile(
+                    context: context,
+                    icon: Icons.edit_outlined,
+                    title: 'Edit profile',
+                    subtitle: 'Name, budget, preferences',
+                    onTap: () => Get.to(() => EditProfileScreen()),
+                  ),
+                  const Divider(height: 1),
                   _buildActionTile(
                       context: context,
                       icon: Icons.favorite_outline_rounded,
@@ -162,6 +171,14 @@ class ProfileView extends StatelessWidget {
                     onTap: () => Get.to(() => NotificationsView()),
                   ),
                   const Divider(height: 1),
+                  _buildActionTile(
+                    context: context,
+                    icon: Icons.help_outline_rounded,
+                    title: 'Help & support',
+                    subtitle: 'Common questions',
+                    onTap: () => Get.to(() => const HelpSupportScreen()),
+                  ),
+                  const Divider(height: 1),
                   ListTile(
                     onTap: controller.logout,
                     leading: const Icon(
@@ -177,6 +194,7 @@ class ProfileView extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
               ),
             ),
           ],

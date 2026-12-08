@@ -8,6 +8,7 @@ Widget BuildRequestCard(
     BuildContext context, {
       required String name,
       required String details,
+      String badge = "New",
     }) {
   final theme = Theme.of(context);
   final isDark = theme.brightness == Brightness.dark;
@@ -67,7 +68,7 @@ Widget BuildRequestCard(
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
-            "New",
+            badge,
             style: GoogleFonts.dmSans(
               fontSize: 12,
               fontWeight: FontWeight.w600,

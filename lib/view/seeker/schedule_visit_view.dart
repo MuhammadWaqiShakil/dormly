@@ -125,8 +125,10 @@ class ScheduleVisitView extends StatelessWidget {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 10),
-            Obx(
-              () => GridView.builder(
+            Obx(() {
+              // Read here so Obx rebuilds the grid when the slot changes
+              final selectedSlot = controller.selectedSlotIndex.value;
+              return GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: controller.timeSlots.length,
@@ -138,7 +140,7 @@ class ScheduleVisitView extends StatelessWidget {
                 ),
                 itemBuilder: (context, index) {
                   final slot = controller.timeSlots[index];
-                  final isSelected = controller.selectedSlotIndex.value == index;
+                  final isSelected = selectedSlot == index;
 
                   return GestureDetector(
                     onTap: () => controller.selectSlot(index),
@@ -174,8 +176,8 @@ class ScheduleVisitView extends StatelessWidget {
                     ),
                   );
                 },
-              ),
-            ),
+              );
+            }),
             const SizedBox(height: 22),
 
             // 4. Optional Note for Owner
