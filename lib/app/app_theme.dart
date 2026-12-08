@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  // =========================================================================
-  // BRAND COLORS (Used across the app & in custom gradients)
-  // =========================================================================
   static const Color primaryBlue = Color(0xFF5695FE);
   static const Color primaryCyan = Color(0xFF2BC8F1);
   static const Color deepNavy    = Color(0xFF0C1327); // Used in dark icon & light primary text

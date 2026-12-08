@@ -1,8 +1,14 @@
 import 'package:dormly/constant/app_colors.dart';
+import 'package:dormly/controller/auth_controller.dart';
+import 'package:dormly/controller/location_controller.dart';
+import 'hostel_map_view.dart';
 import 'package:dormly/controller/seeker/explore_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../widgets/hostel_cards.dart';
+import 'hostel_detail_view.dart';
+import 'filters_view.dart';
+import 'notifications_view.dart';
 
 class HomeView extends StatelessWidget {
   HomeView({super.key});
@@ -29,20 +35,21 @@ class HomeView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Hi, Ali',
+                        'Hi, ${(AuthController.currentUser.value?['name'] ?? 'there').toString().split(' ').first}',
                         style: Theme.of(context).textTheme.headlineMedium,
                       ),
                       const SizedBox(height: 2),
-                      Text(
-                        'Lahore near FAST University',
+                      Obx(() => Text(
+                        LocationController.to.position.value == null
+                            ? 'Find your next hostel'
+                            : 'Showing hostels nearest to you',
                         style: Theme.of(context).textTheme.bodyMedium,
-                      ),
+                      )),
                     ],
                   ),
+                  //Bell , Notification Icon
                   IconButton(
-                    onPressed: () {
-                      Get.snackbar('Notifications', 'Opening notifications...');
-                    },
+                    onPressed: () => Get.to(() => NotificationsView()),
                     icon: const Icon(Icons.notifications_none_rounded),
                     style: IconButton.styleFrom(
                       backgroundColor:
@@ -62,11 +69,10 @@ class HomeView extends StatelessWidget {
                 decoration: InputDecoration(
                   hintText: 'Search area or university',
                   prefixIcon: const Icon(Icons.search_rounded),
+                  //filter button
                   suffixIcon: IconButton(
                     icon: const Icon(Icons.tune_rounded),
-                    onPressed: () {
-                      Get.snackbar('Filters', 'Opening filter screen...');
-                    },
+                    onPressed: () => Get.to(() => FiltersView()),
                   ),
                 ),
               ),
@@ -127,10 +133,7 @@ class HomeView extends StatelessWidget {
                       .map(
                         (hostel) => HostelCard(
                           hostel: hostel,
-                          onTap: () => Get.snackbar(
-                            hostel.name,
-                            'Opening hostel details...',
-                          ),
+                          onTap: () => Get.to(() => HostelDetailView(hostel: hostel)),
                         ),
                       )
                       .toList(),
@@ -138,14 +141,26 @@ class HomeView extends StatelessWidget {
               }),
               const SizedBox(height: 18),
 
-              // 5. Near Your University Section
-              Text(
-                'Near your university',
-                style: Theme.of(context).textTheme.titleLarge,
+              // 5. Nearby Section, sorted by distance from the device
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Near you',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  TextButton.icon(
+                    onPressed: () => Get.to(() => HostelMapView(
+                        hostels: controller.filteredHostels)),
+                    icon: const Icon(Icons.map_outlined, size: 18),
+                    label: const Text('Map'),
+                  ),
+                ],
               ),
               const SizedBox(height: 12),
               Obx(() {
-                final nearby = controller.filteredHostels;
+                final nearby = LocationController.to
+                    .nearestFirst(controller.filteredHostels);
 
                 if (nearby.isEmpty) {
                   return Text(
@@ -159,10 +174,7 @@ class HomeView extends StatelessWidget {
                       .map(
                         (hostel) => HostelCard(
                           hostel: hostel,
-                          onTap: () => Get.snackbar(
-                            hostel.name,
-                            'Opening hostel details...',
-                          ),
+                          onTap: () => Get.to(() => HostelDetailView(hostel: hostel)),
                         ),
                       )
                       .toList(),
@@ -173,24 +185,7 @@ class HomeView extends StatelessWidget {
         ),
       ),
 
-      // 6. Bottom Navigation Bar (Reactive with Obx)
-      bottomNavigationBar: Obx(
-        () => BottomNavigationBar(
-          currentIndex: controller.currentNavIndex.value,
-          onTap: controller.changeNavIndex,
-          items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.home_rounded), label: 'Home'),
-            BottomNavigationBarItem(icon: Icon(Icons.map_rounded), label: 'Map'),
-            BottomNavigationBarItem(
-                icon: Icon(Icons.assignment_rounded), label: 'Requests'),
-                
-            BottomNavigationBarItem(
-                icon: Icon(Icons.chat_bubble_outline_rounded), label: 'Chat'),
-            BottomNavigationBarItem(
-                icon: Icon(Icons.person_outline_rounded), label: 'Profile'),
-          ],
-        ),
-      ),
+      
     );
   }
 }

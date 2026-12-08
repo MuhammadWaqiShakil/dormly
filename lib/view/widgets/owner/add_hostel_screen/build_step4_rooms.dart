@@ -1,3 +1,6 @@
+import 'package:dormly/view/widgets/shared/custom_textfield.dart';
+import 'package:dormly/view/widgets/shared/screen_parts.dart';
+import 'package:get/get.dart';
 import 'package:dormly/controller/owner/add_hostel_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -6,31 +9,40 @@ Widget buildStep4Rooms(BuildContext context, AddHostelController controller) {
   final theme = Theme.of(context);
   final isDark = theme.brightness == Brightness.dark;
 
-  return Column(
+  return Obx(() => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      _roomCard(
-        context,
-        items: [
-          {"label": "Type", "value": "Double"},
-          {"label": "Rent", "value": "Rs 12,000"},
-          {"label": "Deposit", "value": "Rs 12,000"},
-          {"label": "Total beds", "value": "10"},
-          {"label": "Attached bath", "value": "No"},
-        ],
-      ),
-      const SizedBox(height: 14),
-      _roomCard(
-        context,
-        items: [
-          {"label": "Type", "value": "Single"},
-          {"label": "Rent", "value": "Rs 18,000"},
-          {"label": "Total beds", "value": "4"},
-        ],
-      ),
+      if (controller.rooms.isEmpty)
+        Text(
+          "No rooms added yet.",
+          style: GoogleFonts.dmSans(color: theme.textTheme.bodyLarge?.color),
+        ),
+      ...List.generate(controller.rooms.length, (index) {
+        final room = controller.rooms[index];
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _roomCard(
+                context,
+                items: [
+                  {"label": "Type", "value": "${room['type']}"},
+                  {"label": "Rent", "value": "Rs ${room['rent']}"},
+                  {"label": "Total beds", "value": "${room['totalBeds']}"},
+                ],
+              ),
+              TextButton(
+                onPressed: () => controller.removeRoom(index),
+                child: const Text("Remove"),
+              ),
+            ],
+          ),
+        );
+      }),
       const SizedBox(height: 16),
       GestureDetector(
-        onTap: () {},
+        onTap: () => _showRoomSheet(context, controller),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -53,6 +65,60 @@ Widget buildStep4Rooms(BuildContext context, AddHostelController controller) {
       ),
       const SizedBox(height: 24),
     ],
+  ));
+}
+
+void _showRoomSheet(BuildContext context, AddHostelController controller) {
+  final rentController = TextEditingController();
+  final bedsController = TextEditingController();
+  final type = "Double".obs;
+
+  Get.bottomSheet(
+    Container(
+      padding: const EdgeInsets.all(20),
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Obx(() => Wrap(
+                spacing: 8,
+                children: ["Single", "Double", "Triple"].map((option) {
+                  return ChoiceChip(
+                    label: Text(option),
+                    selected: type.value == option,
+                    onSelected: (_) => type.value = option,
+                  );
+                }).toList(),
+              )),
+          const SizedBox(height: 14),
+          TextField(
+            controller: rentController,
+            keyboardType: TextInputType.number,
+            decoration:
+                CustomTextFieldDecoration.build(context, "Monthly rent (Rs)"),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: bedsController,
+            keyboardType: TextInputType.number,
+            decoration: CustomTextFieldDecoration.build(context, "Total beds"),
+          ),
+          const SizedBox(height: 14),
+          buildGradientButton("Add room", () {
+            final rent = int.tryParse(rentController.text.trim()) ?? 0;
+            final beds = int.tryParse(bedsController.text.trim()) ?? 0;
+            if (rent <= 0 || beds <= 0) {
+              Get.snackbar("Required", "Enter rent and beds as numbers");
+              return;
+            }
+            Get.back();
+            controller.addRoom(type.value, rent, beds);
+          }),
+        ],
+      ),
+    ),
+    isScrollControlled: true,
   );
 }
 

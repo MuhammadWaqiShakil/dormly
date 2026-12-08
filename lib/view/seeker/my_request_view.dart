@@ -3,6 +3,7 @@ import 'package:dormly/controller/seeker/request_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../widgets/request_card.dart';
+import 'request_timeline_view.dart';
 
 class MyRequestsView extends StatelessWidget {
   MyRequestsView({super.key});
@@ -72,9 +73,10 @@ class MyRequestsView extends StatelessWidget {
                     return RequestCard(
                       request: item,
                       onTap: () {
-                        Get.snackbar(
-                          item.hostelName,
-                          'Status: ${item.status}',
+                          Get.to(
+                            () => RequestTimelineView(
+                            requestId: item.id,
+                          ),
                         );
                       },
                     );

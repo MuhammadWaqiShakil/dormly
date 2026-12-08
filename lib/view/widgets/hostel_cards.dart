@@ -1,6 +1,8 @@
 import 'package:dormly/constant/app_colors.dart';
+import 'package:dormly/controller/location_controller.dart';
 import 'package:dormly/model/hostel_model.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 
 class HostelCard extends StatelessWidget {
@@ -84,12 +86,12 @@ class HostelCard extends StatelessWidget {
                   const SizedBox(height: 4),
 
                   // Area • Rating • Distance
-                  Text(
-                    '${hostel.area} • ★ ${hostel.rating} • ${hostel.distanceText}',
+                  Obx(() => Text(
+                    '${hostel.area} • ★ ${hostel.rating} • ${LocationController.to.distanceLabel(hostel)}',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           fontSize: 13,
                         ),
-                  ),
+                  )),
                 ],
               ),
             ),

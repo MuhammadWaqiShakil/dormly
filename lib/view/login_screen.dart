@@ -1,9 +1,9 @@
+import 'package:dormly/view/forgot_password_screen.dart';
 import 'package:dormly/app/app_theme.dart';
 import 'package:dormly/constant/app_route.dart';
 import 'package:dormly/controller/auth_controller.dart';
 import 'package:dormly/controller/theme_controller.dart';
-import 'package:dormly/view/owner/owner_bottom_nav.dart';
-import 'package:dormly/view/seeker/home_view.dart';
+
 import 'package:dormly/view/widgets/field_label.dart';
 import 'package:dormly/view/widgets/shared/custom_textfield.dart';
 import 'package:flutter/material.dart';
@@ -28,37 +28,6 @@ class _LoginScreenState extends State<LoginScreen> {
     _passwordController.dispose();
     super.dispose();
   }
-
-  // InputDecoration _fieldDecoration(BuildContext context, String hint, {Widget? suffixIcon}) {
-  //   final theme = Theme.of(context);
-  //   final isDark = theme.brightness == Brightness.dark;
-  //
-  //   final border = OutlineInputBorder(
-  //     borderRadius: BorderRadius.circular(16),
-  //     borderSide: BorderSide(
-  //       color: isDark ? const Color(0xFF1E283F) : const Color(0xFFE2E8F0),
-  //     ),
-  //   );
-  //
-  //   return InputDecoration(
-  //     hintText: hint,
-  //     hintStyle: GoogleFonts.dmSans(
-  //       fontSize: 15,
-  //       fontWeight: FontWeight.w400,
-  //       color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
-  //     ),
-  //     filled: true,
-  //     fillColor: theme.colorScheme.surface,
-  //     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-  //     border: border,
-  //     enabledBorder: border,
-  //     focusedBorder: border.copyWith(
-  //       borderSide: BorderSide(color: theme.colorScheme.primary, width: 1.5),
-  //     ),
-  //     suffixIcon: suffixIcon,
-  //   );
-  // }
-
 
   @override
   Widget build(BuildContext context) {
@@ -180,8 +149,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Align(
                         alignment: Alignment.centerRight,
                         child: GestureDetector(
-                          onTap: () {
-                          },
+                          onTap: () => Get.to(() => const ForgotPasswordScreen()),
                           child: Text(
                             "Forgot password?",
                             style: GoogleFonts.dmSans(
@@ -215,7 +183,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                 snackPosition: SnackPosition.TOP,
                               );
                             } else {
-                             Get.off(HomeView());
+                              AuthController.login(
+                                email: _emailController.text,
+                                password: _passwordController.text,
+                              );
                             }
                           },
                           style: ElevatedButton.styleFrom(
@@ -250,37 +221,23 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       const SizedBox(height: 14),
 
-                      SizedBox(
-                        width: double.infinity,
-                        height: 52,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            Get.offAll(() => const OwnerBottomNavScreen());
+                      Center(
+                        child: GestureDetector(
+                          onTap: () {
+                            AuthController.login(
+                              email: 'admin@dormly.com',
+                              password: 'admin123',
+                            );
                           },
-                          style: ElevatedButton.styleFrom(
-                            elevation: 0,
-
-                            backgroundColor: isDark
-                                ? const Color(0xFF19203A)
-                                : const Color(0xFFF1F5F9),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              side: BorderSide(
-                                color: isDark
-                                    ? const Color(0xFF252F4B)
-                                    : const Color(0xFFE2E8F0),
-                              ),
-                            ),
-                          ),
                           child: Text(
-                            "Continue with Google",
+                            "Sign in as Admin",
                             style: GoogleFonts.dmSans(
-                              color: theme.colorScheme.onSurface,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 15,
-                              
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color: isDark
+                                  ? const Color(0xFF64748B)
+                                  : const Color(0xFF94A3B8),
                             ),
-                            
                           ),
                         ),
                       ),

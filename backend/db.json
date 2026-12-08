@@ -1,0 +1,825 @@
+{
+  "users": [
+    {
+      "id": "admin1",
+      "role": "admin",
+      "name": "Admin",
+      "email": "admin@dormly.com",
+      "password": "admin123",
+      "isVerified": true
+    },
+    {
+      "id": "u1",
+      "role": "seeker",
+      "name": "Ali Raza",
+      "email": "ali@email.com",
+      "password": "123456",
+      "phone": "+92 300 1234521",
+      "gender": "Male",
+      "workplace": "FAST University, Lahore",
+      "city": "Lahore",
+      "isVerified": true
+    },
+    {
+      "id": "u3",
+      "role": "seeker",
+      "name": "Sara Malik",
+      "email": "sara@email.com",
+      "password": "123456",
+      "phone": "+92 311 2233445",
+      "gender": "Female",
+      "workplace": "LUMS, Lahore",
+      "city": "Lahore",
+      "isVerified": true
+    },
+    {
+      "id": "u4",
+      "role": "seeker",
+      "name": "Usman Khan",
+      "email": "usman@email.com",
+      "password": "123456",
+      "phone": "+92 333 9988776",
+      "gender": "Male",
+      "workplace": "NUST, Islamabad",
+      "city": "Islamabad",
+      "isVerified": false
+    },
+    {
+      "id": "u2",
+      "role": "owner",
+      "name": "Muhammad Ali",
+      "hostelName": "Sunrise Hostel",
+      "email": "owner@hostel.com",
+      "password": "123456",
+      "phone": "+92 300 7654321",
+      "city": "Lahore",
+      "isVerified": true
+    },
+    {
+      "id": "u5",
+      "role": "owner",
+      "name": "Fatima Zahra",
+      "hostelName": "Green Leaf Girls Hostel",
+      "email": "fatima@hostel.com",
+      "password": "123456",
+      "phone": "+92 321 5544332",
+      "city": "Lahore",
+      "isVerified": true
+    },
+    {
+      "id": "u6",
+      "role": "owner",
+      "name": "Tariq Mehmood",
+      "hostelName": "Blue Sky Hostel",
+      "email": "tariq@hostel.com",
+      "password": "123456",
+      "phone": "+92 345 6677889",
+      "city": "Karachi",
+      "isVerified": true
+    },
+    {
+      "id": "u1796694472419",
+      "role": "seeker",
+      "name": "Muhammad Waqi",
+      "hostelName": "",
+      "email": "waqishakil@gmail.com",
+      "password": "waqi123",
+      "phone": "03362175932",
+      "gender": "Male",
+      "workplace": "Dawood University",
+      "city": "",
+      "isVerified": true,
+      "readNotifications": [
+        "r1796696163071-Pending",
+        "r1796696163071-Visit scheduled"
+      ]
+    },
+    {
+      "id": "u1796694719939",
+      "role": "owner",
+      "name": "Muhammad Dawood",
+      "hostelName": "Dawood Hostel",
+      "email": "dawoodhostel@gmail.com",
+      "password": "dawood123",
+      "phone": "03312118357",
+      "gender": "",
+      "workplace": "",
+      "city": "Gulberg, Karachi",
+      "isVerified": true
+    },
+    {
+      "id": "u7",
+      "role": "seeker",
+      "name": "Hamza Tariq",
+      "email": "hamza@email.com",
+      "password": "123456",
+      "phone": "+92 300 0000000",
+      "gender": "Male",
+      "workplace": "FAST CS · 5th Sem",
+      "city": "Lahore",
+      "isVerified": true
+    },
+    {
+      "id": "u8",
+      "role": "seeker",
+      "name": "Zaid Hassan",
+      "email": "zaid@email.com",
+      "password": "123456",
+      "phone": "+92 300 0000000",
+      "gender": "Male",
+      "workplace": "UET Civil · 4th Year",
+      "city": "Lahore",
+      "isVerified": true
+    }
+  ],
+  "hostels": [
+    {
+      "id": "h1796694861628",
+      "ownerId": "u1796694719939",
+      "name": "Dawood Hostel",
+      "city": "Karachi",
+      "area": "Gulberg",
+      "address": "114/3, Ayesha Manzil, Block 4, Gulberg, Karachi",
+      "genderType": "Boys",
+      "description": "Decent hostel near dawood univeristy gulberg campus.",
+      "rating": 0,
+      "distanceText": "10 min",
+      "price": 12000,
+      "bedsLeft": 3,
+      "status": "Live",
+      "isVerified": true,
+      "hasMeals": false,
+      "isFeatured": false,
+      "latitude": 24.886522387336797,
+      "longitude": 67.08016256240349,
+      "facilities": [
+        "WiFi",
+        "Hot water"
+      ],
+      "safety": [
+        "Guard"
+      ],
+      "gateTiming": "11:00 PM",
+      "extraCosts": "Electricity billed separately",
+      "rooms": [],
+      "photos": {}
+    },
+    {
+      "id": "h1",
+      "ownerId": "u2",
+      "name": "Sunrise Hostel",
+      "city": "Lahore",
+      "area": "Gulberg",
+      "address": "Street 5, Gulberg III, Lahore",
+      "genderType": "Boys",
+      "description": "Quiet hostel near FAST. High-speed WiFi, 24/7 UPS backup, and clean mess food make this the best choice for students.",
+      "rating": 4.6,
+      "distanceText": "12 min",
+      "price": 12000,
+      "bedsLeft": 3,
+      "status": "Suspended",
+      "isVerified": true,
+      "hasMeals": true,
+      "isFeatured": true,
+      "latitude": 31.5204,
+      "longitude": 74.3587,
+      "facilities": [
+        "WiFi",
+        "Meals",
+        "UPS",
+        "Laundry"
+      ],
+      "safety": [
+        "CCTV",
+        "Guard",
+        "Intercom"
+      ],
+      "gateTiming": "11:00 PM",
+      "extraCosts": "Electricity billed separately",
+      "rooms": [
+        {
+          "type": "Double",
+          "rent": 12000,
+          "deposit": 12000,
+          "totalBeds": 10,
+          "attachedBath": false
+        },
+        {
+          "type": "Single",
+          "rent": 18000,
+          "deposit": 18000,
+          "totalBeds": 4,
+          "attachedBath": true
+        }
+      ],
+      "photos": {
+        "exterior": "",
+        "room": "",
+        "washroom": "",
+        "kitchen": ""
+      }
+    },
+    {
+      "id": "h2",
+      "ownerId": "u2",
+      "name": "Cedar House",
+      "city": "Lahore",
+      "area": "Johar Town",
+      "address": "Block G1, Johar Town, Lahore",
+      "genderType": "Boys",
+      "description": "Clean rooms with high-speed WiFi. Close to LUMS and UCP. Parking available for motorbikes.",
+      "rating": 4.7,
+      "distanceText": "9 min",
+      "price": 15500,
+      "bedsLeft": 1,
+      "status": "Live",
+      "isVerified": true,
+      "hasMeals": false,
+      "isFeatured": false,
+      "latitude": 31.4697,
+      "longitude": 74.2728,
+      "facilities": [
+        "WiFi",
+        "UPS",
+        "Parking",
+        "Air Conditioning"
+      ],
+      "safety": [
+        "CCTV",
+        "Guard"
+      ],
+      "gateTiming": "11:30 PM",
+      "extraCosts": "None",
+      "rooms": [
+        {
+          "type": "Single",
+          "rent": 15500,
+          "deposit": 15500,
+          "totalBeds": 5,
+          "attachedBath": true
+        }
+      ],
+      "photos": {
+        "exterior": "",
+        "room": "",
+        "washroom": "",
+        "kitchen": ""
+      }
+    },
+    {
+      "id": "h3",
+      "ownerId": "u2",
+      "name": "Nest Hostel",
+      "city": "Lahore",
+      "area": "Model Town",
+      "address": "C Block, Model Town, Lahore",
+      "genderType": "Girls",
+      "description": "Safe and peaceful girls hostel with female warden. 3 meals a day included. Zero tolerance for male visitors.",
+      "rating": 4.1,
+      "distanceText": "20 min",
+      "price": 10000,
+      "bedsLeft": 5,
+      "status": "Live",
+      "isVerified": true,
+      "hasMeals": true,
+      "isFeatured": false,
+      "latitude": 31.4805,
+      "longitude": 74.3239,
+      "facilities": [
+        "WiFi",
+        "Meals",
+        "Laundry",
+        "UPS"
+      ],
+      "safety": [
+        "CCTV",
+        "Female warden",
+        "Locked gate"
+      ],
+      "gateTiming": "10:00 PM",
+      "extraCosts": "Laundry optional",
+      "rooms": [
+        {
+          "type": "Double",
+          "rent": 10000,
+          "deposit": 10000,
+          "totalBeds": 8,
+          "attachedBath": false
+        },
+        {
+          "type": "Triple",
+          "rent": 7500,
+          "deposit": 7500,
+          "totalBeds": 6,
+          "attachedBath": false
+        }
+      ],
+      "photos": {
+        "exterior": "",
+        "room": "",
+        "washroom": "",
+        "kitchen": ""
+      }
+    },
+    {
+      "id": "h4",
+      "ownerId": "u5",
+      "name": "Green Leaf Hostel",
+      "city": "Lahore",
+      "area": "DHA Phase 5",
+      "address": "Block L, DHA Phase 5, Lahore",
+      "genderType": "Girls",
+      "description": "Modern girls hostel in DHA with fully furnished rooms. Meals and laundry included. Near Kinnaird and Lahore College.",
+      "rating": 4.4,
+      "distanceText": "7 min",
+      "price": 20000,
+      "bedsLeft": 2,
+      "status": "Pending approval",
+      "isVerified": false,
+      "hasMeals": true,
+      "isFeatured": false,
+      "latitude": 31.4854,
+      "longitude": 74.3975,
+      "facilities": [
+        "WiFi",
+        "Meals",
+        "Laundry",
+        "Air Conditioning",
+        "Study Room"
+      ],
+      "safety": [
+        "CCTV",
+        "Female warden",
+        "Guard"
+      ],
+      "gateTiming": "10:30 PM",
+      "extraCosts": "None — all inclusive",
+      "rooms": [
+        {
+          "type": "Single",
+          "rent": 20000,
+          "deposit": 20000,
+          "totalBeds": 6,
+          "attachedBath": true
+        },
+        {
+          "type": "Double",
+          "rent": 15000,
+          "deposit": 15000,
+          "totalBeds": 8,
+          "attachedBath": false
+        }
+      ],
+      "photos": {
+        "exterior": "",
+        "room": "",
+        "washroom": "",
+        "kitchen": ""
+      }
+    },
+    {
+      "id": "h5",
+      "ownerId": "u6",
+      "name": "Blue Sky Hostel",
+      "city": "Karachi",
+      "area": "Gulshan-e-Iqbal",
+      "address": "Block 4, Gulshan-e-Iqbal, Karachi",
+      "genderType": "Boys",
+      "description": "Spacious hostel near NED and IOBM. Rooftop terrace, great food, and reliable WiFi.",
+      "rating": 4.3,
+      "distanceText": "5 min",
+      "price": 11000,
+      "bedsLeft": 6,
+      "status": "Live",
+      "isVerified": true,
+      "hasMeals": true,
+      "isFeatured": true,
+      "latitude": 24.9298,
+      "longitude": 67.1098,
+      "facilities": [
+        "WiFi",
+        "Meals",
+        "UPS",
+        "Rooftop"
+      ],
+      "safety": [
+        "CCTV",
+        "Guard"
+      ],
+      "gateTiming": "11:00 PM",
+      "extraCosts": "Gas billed separately",
+      "rooms": [
+        {
+          "type": "Double",
+          "rent": 11000,
+          "deposit": 11000,
+          "totalBeds": 12,
+          "attachedBath": false
+        },
+        {
+          "type": "Single",
+          "rent": 16000,
+          "deposit": 16000,
+          "totalBeds": 4,
+          "attachedBath": true
+        }
+      ],
+      "photos": {
+        "exterior": "",
+        "room": "",
+        "washroom": "",
+        "kitchen": ""
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": "r1796696163071",
+      "hostelId": "h1796694861628",
+      "hostelName": "Dawood Hostel",
+      "ownerId": "u1796694719939",
+      "seekerId": "u1796694472419",
+      "seekerName": "Muhammad Waqi",
+      "seekerSubtitle": "Dawood University · Verified phone",
+      "roomType": "Double",
+      "moveInDate": "1 Dec 2026",
+      "budget": "Rs 12000",
+      "message": "Hello, I would like to visit this week.",
+      "status": "Booked",
+      "isActive": false,
+      "visitSlot": "10 Dec at 2:00 PM"
+    },
+    {
+      "id": "r1796695674816",
+      "hostelId": "h1796694861628",
+      "hostelName": "Dawood Hostel",
+      "ownerId": "u1796694719939",
+      "seekerId": "u1796694472419",
+      "seekerName": "Muhammad Waqi",
+      "seekerSubtitle": "Dawood University · Verified phone",
+      "roomType": "Double",
+      "moveInDate": "1 Dec 2026",
+      "budget": "Rs 12000",
+      "message": "Is it available?",
+      "status": "Pending",
+      "isActive": true
+    },
+    {
+      "id": "r1796694565814",
+      "hostelId": "h1",
+      "hostelName": "Sunrise Hostel",
+      "ownerId": "u2",
+      "seekerId": "u1796694472419",
+      "seekerName": "Muhammad Waqi",
+      "seekerSubtitle": "Dawood University · Verified phone",
+      "roomType": "Double",
+      "moveInDate": "1 Dec 2026",
+      "budget": "Rs 12000",
+      "message": "Can I visit?",
+      "status": "Pending",
+      "isActive": true
+    },
+    {
+      "id": "r1",
+      "hostelId": "h1",
+      "hostelName": "Sunrise Hostel",
+      "ownerId": "u2",
+      "seekerId": "u1",
+      "seekerName": "Hamza Khan",
+      "seekerSubtitle": "FAST University · Verified phone",
+      "roomType": "Double",
+      "moveInDate": "1 Dec",
+      "budget": "Rs 10–14k",
+      "message": "I would like to visit this week.",
+      "status": "Pending",
+      "isActive": true
+    },
+    {
+      "id": "r2",
+      "hostelId": "h1",
+      "hostelName": "Sunrise Hostel",
+      "ownerId": "u2",
+      "seekerId": "u4",
+      "seekerName": "Bilal Sheikh",
+      "seekerSubtitle": "NUST · Verified phone",
+      "roomType": "Single",
+      "moveInDate": "5 Dec",
+      "budget": "Rs 16–20k",
+      "message": "Looking for a quiet single room near campus.",
+      "status": "Pending",
+      "isActive": true
+    },
+    {
+      "id": "r3",
+      "hostelId": "h2",
+      "hostelName": "Cedar House",
+      "ownerId": "u2",
+      "seekerId": "u1",
+      "seekerName": "Saad Ali",
+      "seekerSubtitle": "LUMS · Verified phone",
+      "roomType": "Double",
+      "moveInDate": "10 Dec",
+      "budget": "Rs 12–15k",
+      "message": "Confirmed for Saturday 4 PM visit.",
+      "status": "Visit scheduled",
+      "isActive": true
+    },
+    {
+      "id": "r4",
+      "hostelId": "h3",
+      "hostelName": "Nest Hostel",
+      "ownerId": "u2",
+      "seekerId": "u3",
+      "seekerName": "Sara Malik",
+      "seekerSubtitle": "LUMS · Verified phone",
+      "roomType": "Double",
+      "moveInDate": "1 Jan",
+      "budget": "Rs 10–12k",
+      "message": "Interested in a double room for next semester.",
+      "status": "Pending",
+      "isActive": true
+    },
+    {
+      "id": "r5",
+      "hostelId": "h1",
+      "hostelName": "Sunrise Hostel",
+      "ownerId": "u2",
+      "seekerId": "u1",
+      "seekerName": "Ali Raza",
+      "seekerSubtitle": "FAST University · Verified phone",
+      "roomType": "Single",
+      "moveInDate": "20 Nov",
+      "budget": "Rs 18k",
+      "message": "Need a quiet single room.",
+      "status": "Booked",
+      "isActive": false
+    },
+    {
+      "id": "r6",
+      "hostelId": "h2",
+      "hostelName": "Cedar House",
+      "ownerId": "u2",
+      "seekerId": "u4",
+      "seekerName": "Umair Rashid",
+      "seekerSubtitle": "UET · Verified phone",
+      "roomType": "Double",
+      "moveInDate": "20 Nov",
+      "budget": "Rs 10–12k",
+      "message": "Interested in a double room.",
+      "status": "Expired",
+      "isActive": false
+    }
+  ],
+  "favorites": [
+    {
+      "userId": "u1",
+      "hostelId": "h1"
+    },
+    {
+      "userId": "u1",
+      "hostelId": "h2"
+    },
+    {
+      "userId": "u3",
+      "hostelId": "h3"
+    },
+    {
+      "userId": "u1796694472419",
+      "hostelId": "h1796694861628"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev1",
+      "hostelId": "h1",
+      "name": "Zainab Malik",
+      "tag": "FAST CS · Stayed 8 months",
+      "rating": 5,
+      "date": "2 weeks ago",
+      "isVerified": true,
+      "comment": "Very clean rooms and strict gate timings. UPS backup works immediately during power cuts and WiFi speed is great for online classes.",
+      "ownerReply": "Thank you Zainab! Glad you had a comfortable semester with us."
+    },
+    {
+      "id": "rev2",
+      "hostelId": "h1",
+      "name": "Ahmed Raza",
+      "tag": "FAST EE · Stayed 1 year",
+      "rating": 4.5,
+      "date": "1 month ago",
+      "isVerified": true,
+      "comment": "Walking distance to the main road. Mess food is decent on weekdays and laundry service is always on time.",
+      "ownerReply": ""
+    },
+    {
+      "id": "rev3",
+      "hostelId": "h1",
+      "name": "Hassan Tariq",
+      "tag": "FAST BBA · Stayed 6 months",
+      "rating": 4,
+      "date": "3 months ago",
+      "isVerified": true,
+      "comment": "Good location and security. The warden is strict but fair. Recommend to all FAST students.",
+      "ownerReply": "Thanks Hassan! Cleanliness is our top priority."
+    },
+    {
+      "id": "rev4",
+      "hostelId": "h2",
+      "name": "Kamran Siddiqui",
+      "tag": "LUMS MBA · Stayed 4 months",
+      "rating": 4.7,
+      "date": "1 week ago",
+      "isVerified": true,
+      "comment": "Best WiFi speed I've seen in any hostel. Single rooms with attached bath are worth the price.",
+      "ownerReply": "Thank you Kamran! Hope to have you back next semester."
+    },
+    {
+      "id": "rev5",
+      "hostelId": "h3",
+      "name": "Ayesha Khan",
+      "tag": "Kinnaird College · Stayed 10 months",
+      "rating": 4.2,
+      "date": "2 months ago",
+      "isVerified": true,
+      "comment": "Safe and comfortable. The warden is very helpful. Food is good but dinner timing is a bit early.",
+      "ownerReply": ""
+    },
+    {
+      "id": "rev6",
+      "hostelId": "h5",
+      "name": "Raheel Ahmed",
+      "tag": "NED Engineering · Stayed 1 year",
+      "rating": 4.3,
+      "date": "2 weeks ago",
+      "isVerified": true,
+      "comment": "Rooftop is amazing in the evenings. Food quality is excellent. Highly recommend for NED students.",
+      "ownerReply": "Thank you Raheel!"
+    }
+  ],
+  "roommates": [
+    {
+      "id": "rm1",
+      "userId": "u7",
+      "name": "Hamza Tariq",
+      "university": "FAST CS · 5th Sem",
+      "budget": "Rs 10k - 14k",
+      "area": "Near FAST / Shah Latif",
+      "moveIn": "1 Dec",
+      "bio": "Looking for a clean double room. Usually on campus till 5 PM.",
+      "tags": [
+        "Early riser",
+        "Non-smoker"
+      ]
+    },
+    {
+      "id": "rm2",
+      "userId": "u4",
+      "name": "Bilal Ahmed",
+      "university": "FAST SE · 7th Sem",
+      "budget": "Rs 12k - 16k",
+      "area": "Main National Highway",
+      "moveIn": "5 Dec",
+      "bio": "Working on FYP so I code late at night with headphones on.",
+      "tags": [
+        "Night owl",
+        "Non-smoker",
+        "Quiet study"
+      ]
+    },
+    {
+      "id": "rm3",
+      "userId": "u3",
+      "name": "Sara Malik",
+      "university": "LUMS Economics · 3rd Year",
+      "budget": "Rs 15k - 20k",
+      "area": "DHA / Gulberg",
+      "moveIn": "15 Dec",
+      "bio": "Neat and tidy. Looking for a girls-only hostel near LUMS.",
+      "tags": [
+        "Early riser",
+        "Non-smoker",
+        "Quiet study"
+      ]
+    },
+    {
+      "id": "rm4",
+      "userId": "u8",
+      "name": "Zaid Hassan",
+      "university": "UET Civil · 4th Year",
+      "budget": "Rs 8k - 12k",
+      "area": "Near UET Main",
+      "moveIn": "1 Jan",
+      "bio": "Cricket fan. Easy going. Prefer a room with 2-3 people max.",
+      "tags": [
+        "Flexible",
+        "Non-smoker"
+      ]
+    }
+  ],
+  "chats": [
+    {
+      "id": "c1796696167335",
+      "seekerId": "u1796694472419",
+      "seekerName": "Muhammad Waqi",
+      "ownerId": "u1796694719939",
+      "ownerName": "Muhammad Dawood",
+      "hostelId": "h1796694861628",
+      "hostelName": "Dawood Hostel",
+      "lastMessage": "i will let you inform",
+      "time": "Just now",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "id": "m1796696169850",
+          "senderId": "u1796694472419",
+          "senderRole": "seeker",
+          "text": "Can I visit tomorrow?",
+          "createdAt": "2026-12-08T02:16:09.850Z"
+        },
+        {
+          "id": "m1796696267723",
+          "senderId": "u1796694719939",
+          "senderRole": "owner",
+          "text": "i will let you inform",
+          "createdAt": "2026-12-08T02:17:47.723Z"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "seekerId": "u1",
+      "seekerName": "Ali Raza",
+      "ownerId": "u2",
+      "ownerName": "Muhammad Ali",
+      "hostelName": "Sunrise Hostel · Double",
+      "lastMessage": "I would like to visit this week.",
+      "time": "2m ago",
+      "unreadCount": 2,
+      "messages": [
+        {
+          "id": "m1",
+          "senderId": "u1",
+          "senderRole": "seeker",
+          "text": "Assalam-o-Alaikum, is a double room available?",
+          "createdAt": "2026-12-07T10:00:00Z"
+        },
+        {
+          "id": "m2",
+          "senderId": "u2",
+          "senderRole": "owner",
+          "text": "Walaikum Assalam, yes 3 beds are left.",
+          "createdAt": "2026-12-07T10:05:00Z"
+        },
+        {
+          "id": "m3",
+          "senderId": "u1",
+          "senderRole": "seeker",
+          "text": "I would like to visit this week.",
+          "createdAt": "2026-12-07T10:10:00Z"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "seekerId": "u1",
+      "seekerName": "Ali Raza",
+      "ownerId": "u2",
+      "ownerName": "Muhammad Ali",
+      "hostelName": "Cedar House · Single",
+      "lastMessage": "Great, please confirm on Saturday.",
+      "time": "1h ago",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "id": "m4",
+          "senderId": "u1",
+          "senderRole": "seeker",
+          "text": "Is the single room still available for January?",
+          "createdAt": "2026-12-07T09:00:00Z"
+        },
+        {
+          "id": "m5",
+          "senderId": "u2",
+          "senderRole": "owner",
+          "text": "Yes, one single with attached bath is free from Jan 1.",
+          "createdAt": "2026-12-07T09:10:00Z"
+        },
+        {
+          "id": "m6",
+          "senderId": "u1",
+          "senderRole": "seeker",
+          "text": "Perfect. Can I visit Saturday at 3 PM?",
+          "createdAt": "2026-12-07T09:20:00Z"
+        },
+        {
+          "id": "m7",
+          "senderId": "u2",
+          "senderRole": "owner",
+          "text": "Great, please confirm on Saturday.",
+          "createdAt": "2026-12-07T09:25:00Z"
+        }
+      ]
+    }
+  ],
+  "reports": []
+}

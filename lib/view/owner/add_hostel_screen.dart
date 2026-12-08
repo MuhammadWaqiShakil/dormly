@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../widgets/owner/add_hostel_screen/build_step6_review.dart';
+
 class AddHostelScreen extends GetView<AddHostelController> {
   const AddHostelScreen({super.key});
 
@@ -130,7 +132,7 @@ class AddHostelScreen extends GetView<AddHostelController> {
       case 5:
         return buildStep5Facilities(context, controller);
       case 6:
-        return const Center(child: Text("Step 6: Review and submit"));
+        return buildStep6Review(context, controller);
       default:
         return buildStep1Basics(context, controller);
     }
@@ -146,7 +148,7 @@ class AddHostelScreen extends GetView<AddHostelController> {
         final step = controller.currentStep.value;
         return Row(
           children: [
-            if (step > 1) ...[
+            if (step > 1 && step < 6) ...[
               Expanded(
                 child: SizedBox(
                   height: 52,
@@ -196,7 +198,7 @@ class AddHostelScreen extends GetView<AddHostelController> {
                     ),
                   ),
                   child: Text(
-                    step == 6 ? "Publish" : "Next",
+                    step == 6 ? "Submit for approval" : "Next",
                     style: GoogleFonts.dmSans(
                       color: const Color(0xFF0C1327),
                       fontWeight: FontWeight.w700,
